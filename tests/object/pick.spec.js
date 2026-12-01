@@ -30,3 +30,16 @@ test('pick -- is curried', () => {
   assert.deepEqual(picker({ a: 1, b: 2, c: 3, d: 4 }), { a: 1, d: 4 })
   assert.deepEqual(picker({ a: 1, b: 2, c: 3 }), { a: 1 })
 })
+
+test('pick -- Only picks the object\'s own keys', () => {
+  assert.deepEqual(pick(['toString', 'a'], { a: 1 }), { a: 1 })
+  assert.deepEqual(pick(['a'], Object.create({ a: 1 })), {})
+})
+
+test('pick -- Keeps a __proto__ key as a normal key', () => {
+  const result = pick(['__proto__'], JSON.parse('{ "__proto__": { "x": 1 } }'))
+
+  assert.deepEqual(Object.keys(result), ['__proto__'])
+  assert.equal(Object.getPrototypeOf(result), Object.prototype)
+  assert.equal(result.x, undefined)
+})
