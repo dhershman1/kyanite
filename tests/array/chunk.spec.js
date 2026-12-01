@@ -18,3 +18,14 @@ test('chunk -- Handles same length arrays', () => {
   const fn = chunk(3)
   assert.deepEqual(fn([1, 2, 3]), [[1, 2, 3]])
 })
+
+test('chunk -- Throws a RangeError for a size that is not a positive whole number', () => {
+  for (const size of [0, -1, 1.5, NaN, Infinity]) {
+    assert.throws(() => chunk(size, [1, 2, 3]), RangeError, `size ${size}`)
+  }
+})
+
+test('chunk -- A size of 1 or more than the list length still works', () => {
+  assert.deepEqual(chunk(1, [1, 2]), [[1], [2]])
+  assert.deepEqual(chunk(5, [1, 2]), [[1, 2]])
+})

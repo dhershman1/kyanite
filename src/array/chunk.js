@@ -3,9 +3,15 @@ import _appendǃ from '../_internals/_appendǃ.js'
 import rem from '../number/rem.js'
 
 /** @private @type {<T = any>(size: number, data: ReadonlyArray<T>) => T[][]} */
-const chunk = (size, data) =>
-  data.reduce((acc, _, i) =>
+const chunk = (size, data) => {
+  // Any other size would lose values, or never move forward
+  if (!Number.isInteger(size) || size < 1) {
+    throw new RangeError(`chunk size must be a positive whole number, got ${size}`)
+  }
+
+  return data.reduce((acc, _, i) =>
     rem(size, i) ? acc : _appendǃ(acc, data.slice(i, i + size)), /** @type {any[]} */ ([]))
+}
 
 /**
  * @name chunk
@@ -14,7 +20,8 @@ const chunk = (size, data) =>
  * @category Array
  * @sig Number -> Array -> Array
  * @description Takes an array of data and chunks it into smaller arrays based on the size param passed in
- * @param {Number} size The size the inner arrays should be
+ * The size has to be a positive whole number, anything else throws a RangeError
+ * @param {Number} size The size the inner arrays should be, a positive whole number
  * @param {Array} data The array of data to chunk out
  * @return {Array} A new array of arrays containing the chunked data
  * @example
@@ -22,6 +29,7 @@ const chunk = (size, data) =>
  *
  * chunk(2, [1, 2, 3, 4, 5, 6]) // => [[1, 2], [3, 4], [5, 6]]
  * chunk(2, [1, 2, 3, 4, 5]) // => [[1, 2], [3, 4], [5]]
+ * chunk(0, [1, 2, 3]) // => RangeError: chunk size must be a positive whole number, got 0
  *
  * // It's also curried
  * const fn = chunk(2)
