@@ -22,3 +22,16 @@ test('remove -- Is curried', () => {
 test('remove -- Handles indecies that do not exist', () => {
   assert.deepEqual(remove(2, [1, 2]), [1, 2])
 })
+
+test('remove -- Negative indexes count back from the end', () => {
+  assert.deepEqual(remove(-1, [1, 2, 3]), [1, 2])
+  assert.deepEqual(remove(-3, [1, 2, 3]), [2, 3])
+})
+
+test('remove -- Out of bounds indexes return an unchanged copy', () => {
+  const list = [1, 2, 3]
+
+  assert.deepEqual(remove(-4, list), [1, 2, 3])
+  assert.deepEqual(remove(3, list), [1, 2, 3])
+  assert.notEqual(remove(3, list), list)
+})
