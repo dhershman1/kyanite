@@ -70,6 +70,7 @@
   - `adjust` with an out of bounds index, and `takeWhile` when every value passes, return a copy of the list instead of the list itself
   - `take` with a negative number returns an empty list, the same as it does as a transducer. Before, it dropped values from the end like `slice`, so `take(-1, [1, 2, 3])` gave `[1, 2]`
   - `remove` with a negative index counts back from the end, like `adjust` and `update`, and an out of bounds index returns a copy of the list. Before, `remove(-1, [1, 2, 3])` gave `[1, 2, 1, 2, 3]`
+  - `factors` of a negative number returns its positive factors, like its docs have always shown; Before, `factors(-36)` gave `[]`
 
 ### New
 
@@ -137,7 +138,21 @@
   - `omitBy` passed a list of keys instead of a predicate function
   - `adjust` had a missing quote
   - `uniqBy` showed `[3, 4, 5]` as the result of `uniqBy(x => x > 2, [1, 2, 3, 4, 5])`, it's `[1, 3]`, the first value for `false` and the first for `true`
-  - `isEmpty` claimed `NaN`, `true`, and `false` return `true`. Like `count`, it throws a `TypeError` for types that aren't collections, and the docs now say so
+  - `divide` and `subtract` showed their results as if the arguments were the other way around, `divide(2, 1)` is `0.5` and `subtract(2, 1)` is `-1`
+  - The curried `gt`, `gte`, `lt`, and `lte` examples had their results flipped, and `gt('b', 'a')` is `false`
+  - `union` showed a list of lists being flattened in
+  - `somePass` and `slice` showed results their examples don't give
+  - `partition` used an `is` function Kyanite doesn't have
+  - `range(NaN)`, `some`, and `curryN` left off or mixed up an argument, and `round` had a typo in its result
+  - `fromPairs` and `has` were missing a closing parenthesis, `propOr` imported `propOR`, and `plan`'s example was missing its comment markers
+  - Examples for `sortWith`, `pipe`, `prop`, and `reduced` now import every function they use
+- Docs descriptions that didn't match the code
+  - `reject` said it rejects the values that fail the predicate, it rejects the ones that pass
+  - `update` said it adds an item, it replaces one. `insert` said its index was where to remove from
+  - `take` and `takeLast` called their count an index, `map` said it could return an object, `difference` said it returns values missing from every list (it's the values in only one), and `has`, `complement`, `propSatisfies`, and `pathSatisfies` listed the wrong return type
+  - `rem` had its parameter descriptions swapped, `within` described an inclusive check, and `mod` and `multiples` described their result the wrong way around
+  - Corrected the signatures of `compose`, `uniq`, `difference`, `insert`, `update`, `partition`, `sortWith`, `join`, `branch`, `has`, and `last`, and added the missing ones for `min`, `minBy`, and `complement`
+  - `isEmpty` claimed `NaN`, `true`, and `false` return `true`, this throws a TypeError now
 - `concat`'s docs now show that an array value is joined in, the same way `Array.prototype.concat` works
 - The tests for `isEmpty` and `count` throwing on unsupported types now use `assert.throws`. Before, they would also have passed if nothing was thrown
 
