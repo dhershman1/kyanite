@@ -27,6 +27,8 @@ jobs:
         run: npm ci
       - name: Test
         run: npm run test:cov
+      - name: Test Docs Examples
+        run: npm run test:examples
       - name: Test Types
         run: npm run test:types
       - name: Check Coverage

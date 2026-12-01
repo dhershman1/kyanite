@@ -32,7 +32,9 @@ const memoizeWith = (keyFn, fn) => {
  * const memoizedAdd = memoizeWith((a, b) => `${a}-${b}`, add)
  *
  * memoizedAdd(1, 2) // => 3
- * memoizedAdd(1, 2) // => 3 (cached)
+ *
+ * // The second call gets its result from the cache, add isn't called again
+ * memoizedAdd(1, 2) // => 3
  */
 export default /** @type {{
   <T extends (...args: readonly any[]) => any>(keyFn: (...v: Parameters<T>) => string, fn: T ): T
