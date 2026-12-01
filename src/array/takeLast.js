@@ -11,7 +11,7 @@ const takeLast = (n, list) => drop(n >= 0 ? list.length - n : 0, list)
  * @category Array
  * @sig Number -> Array -> Array
  * @description Returns a new list containing the last n elements of the given list. If n > list.length, returns a list of list.length elements.
- * @param {Number} n The index we want our take to start at
+ * @param {Number} n How many values to take from the end of the list
  * @param {Array|String} list The array we are taking from
  * @return {Array|String} A new array of the values taken
  *

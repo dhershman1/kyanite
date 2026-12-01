@@ -12,7 +12,7 @@ const partition = (fn, list) =>
  * @function
  * @since v0.1.0
  * @category Array
- * @sig Filterable f => (a -> Boolean) -> f a -> [f a, f a]
+ * @sig (a -> Boolean) -> [a] -> [[a], [a]]
  * @description
  * Takes a predicate function and an array of data and returns the pair
  * One contains the data which passes the predicate function, the other is the values that did not
@@ -24,11 +24,13 @@ const partition = (fn, list) =>
  * @example
  * import { partition } from 'kyanite'
  *
- * partition(is(String), ['foo', 'bar', 100]) // => [ ['foo', 'bar'], [100] ]
+ * const isString = x => typeof x === 'string'
+ *
+ * partition(isString, ['foo', 'bar', 100]) // => [ ['foo', 'bar'], [100] ]
  *
  * // Is curried as well
  *
- * const part = partition(is(String))
+ * const part = partition(isString)
  *
  * part(['foo', 'bar', 100]) // => [ ['foo', 'bar'], [100] ]
  */

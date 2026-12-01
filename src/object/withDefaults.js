@@ -15,7 +15,7 @@ const withDefaults = (def, obj) =>
  * @since v1.0.0
  * @category Object
  * @sig Object { k: v } -> Object { k: v } -> Object { k: v }
- * @description Fills in non exsistent property values (null, undefined, and NaN) with the provided defaults.
+ * @description Fills in non existent property values (null, undefined, and NaN) with the provided defaults.
  * @param {Object} def An object containing the desired default values
  * @param {Object} obj The data object to check
  * @return {Object} A new object with filled in defaults if needed

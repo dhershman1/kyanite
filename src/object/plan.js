@@ -23,9 +23,9 @@ const plan = (schema, obj) =>
  * import { plan } from 'kyanite'
  *
  * const testFns = {
-    a: x => x * 2,
-    b: x => x + 10
-  }
+ *   a: x => x * 2,
+ *   b: x => x + 10
+ * }
  *
  * plan(testFns, { a: 5, b: 10 }) // => { a: 10, b: 20 }
  *

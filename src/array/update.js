@@ -10,12 +10,12 @@ const update = (idx, val, list) => adjust(idx, always(val), list)
  * @function
  * @since v0.1.0
  * @category Array
- * @sig Number -> a -> [b] -> [c]
- * @description Add an item to an array within a certain index of the array
- * @param  {Number} idx The index number to add at
- * @param  {Any} val What we want to add to our array
+ * @sig Number -> a -> [a] -> [a]
+ * @description Replaces the value at an index of an array, a negative index counts back from the end
+ * @param  {Number} idx The index of the value to replace
+ * @param  {Any} val The value to put in its place
  * @param  {Array} list The array in question
- * @return {Array} Returns the modified array
+ * @return {Array} A new array with the value replaced, or a copy of the array if the index is out of bounds
  *
  * @example
  * import { update } from 'kyanite'

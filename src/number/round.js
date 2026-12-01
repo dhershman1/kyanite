@@ -23,7 +23,7 @@ const round = (precision, num) => Number(`${Math.round(Number(`${num}e${precisio
  * // It is curried
  * const rounder = round(3)
  *
- * rounder(122.4456) // => 112.446
+ * rounder(122.4456) // => 122.446
  * rounder(122.332) // => 122.332
  */
 export default /** @type {{

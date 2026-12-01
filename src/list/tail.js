@@ -8,8 +8,8 @@ const tail = ([, ...rest]) => rest
  * @category List
  * @sig List -> Array
  * @description Drops the first value of an array and returns the rest as a tail array
- * @param {String|Array} list The array we want to get the tail of
- * @return {Array} A new array of arrays containing the tail end values
+ * @param {Array} list The array we want to get the tail of
+ * @return {Array} A new array of every value after the first
  * @example
  * import { tail } from 'kyanite'
  *

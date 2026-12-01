@@ -17,7 +17,7 @@ const pipe = (arr, init) =>
  * @return {Any} The transformed value
  *
  * @example
- * import { pipe } from 'kyanite'
+ * import { add, multiply, pipe } from 'kyanite'
  *
  * pipe([add(2), multiply(2)], 10) // => 24
  *

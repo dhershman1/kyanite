@@ -26,7 +26,7 @@ const multiples = (limit, n) => {
  * @category Number
  * @sig Number -> Number -> Array [Number]
  * @description Finds all of the multiples of a number up until the limit provided
- * @param {Number} limit The limit to stop at, once the result equals or exceeds this value the function will return the current list
+ * @param {Number} limit The limit to stop at, multiples greater than this value are left out
  * @param {Number} n The number to find the multiples for
  * @return {Array} A new Array of multiples that the function found
  * @example

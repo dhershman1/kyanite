@@ -16,7 +16,7 @@ const pathSatisfies = (pred, keys, obj) =>
  * @param {Function} pred The predicate function to run on the value that comes back from the object path
  * @param {Array} keys The path to safely traverse the object with
  * @param {Object} obj The object to traverse
- * @return {Any} true if the given path satifies the given predicate, false otherwise
+ * @return {Boolean} true if the given path satisfies the given predicate, false otherwise
  *
  * @example
  * import { pathSatisfies } from 'kyanite'

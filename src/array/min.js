@@ -15,6 +15,7 @@ const min = list => {
  * @function
  * @since v0.1.0
  * @category Array
+ * @sig [Number|String] -> Number|String
  * @description
  * Iterates through an array to find the min value
  * @param {Array|Iterable} list The Array (or any iterable) to iterate through

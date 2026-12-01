@@ -14,7 +14,7 @@ import _reduced from '../_internals/_reduced.js'
  * @param {Any} x The data that is considered reduced
  * @return {Any} The wrapped value
  * @example
- * import { compose, inc, dec, pipe, reduce, reduced, when } from 'kyanite'
+ * import { compose, dec, gt, inc, lt, pipe, reduce, reduced, when } from 'kyanite'
  *
  * reduce((item, acc) =>
  *   item > 3 ? reduced(acc) : acc.concat(item), [], [1, 2, 3, 4, 5]) // => [1, 2, 3]

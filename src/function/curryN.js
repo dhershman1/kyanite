@@ -33,7 +33,7 @@ const curryN = (n, f, ...args) => {
  * sum(4) // => 5
  *
  * const add2 = curryN(2, (a, b = 1) => a + b)
- * const sum1 = add(1)
+ * const sum1 = add2(1)
  *
  * sum1(4) // => 5
  * sum1(undefined) // => 2

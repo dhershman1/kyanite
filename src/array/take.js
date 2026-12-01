@@ -33,7 +33,8 @@ const take = (i, list) => list.slice(0, Math.max(0, i))
  *
  * // It also works as a transducer, stopping as soon as it has enough
  *
- * into([], [map(x => x * 2), take(2)], [1, 2, 3, 4, 5]) // => [2, 4], map only ran twice
+ * // map only runs twice here, take stops the reduce once it has 2 values
+ * into([], [map(x => x * 2), take(2)], [1, 2, 3, 4, 5]) // => [2, 4]
  */
 export default /** @type {{
   <T = any>(i: number): {

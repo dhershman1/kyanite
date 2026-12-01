@@ -25,7 +25,7 @@ const some = (fn, arr) =>
  * const data = [1, 2, 3, 4]
  *
  * some(x => x > 0, data) // => true
- * some(x => x < 3) // => true
+ * some(x => x < 3, data) // => true
  * some(x => x < 0, data) // => false
  *
  * // It is also curried

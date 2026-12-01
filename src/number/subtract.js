@@ -17,14 +17,15 @@ const subtract = (a, b) => b - a
  * @example
  * import { subtract } from 'kyanite'
  *
- * subtract(2, 1) // => 1
+ * subtract(1, 3) // => 2
+ * subtract(2, 1) // => -1
  *
  * // It's also curried
  *
- * const sub = subtract(5)
+ * const minusFive = subtract(5)
  *
- * sub(3) // => 2
- * sub(2) // => 3
+ * minusFive(10) // => 5
+ * minusFive(3) // => -2
  */
 export default /** @type {{
   (a: number): (b: number) => number

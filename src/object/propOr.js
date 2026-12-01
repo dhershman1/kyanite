@@ -25,7 +25,7 @@ const propOr = (def, key, obj) => {
  * @param {Object} obj The object to pull the property from
  * @return {Any} The value of the found prop, or the provided default value
  * @example
- * import { propOR } from 'kyanite'
+ * import { propOr } from 'kyanite'
  *
  * propOr('N/A', 'foo', { bar: 1, foo: 2 }) // => 2
  * propOr('N/A', 'foo', { bar: 1 }) // => 'N/A'

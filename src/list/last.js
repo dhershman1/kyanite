@@ -8,7 +8,7 @@ const last = x => x[x.length - 1]
  * @category List
  * @sig
  * [a] -> a | Undefined
- * String -> String
+ * String -> String | Undefined
  * @description Grabs the last index of a list
  * @param  {Array|String} x The list or string we want to use
  * @return {Any} Returns whatever was the last piece of our list

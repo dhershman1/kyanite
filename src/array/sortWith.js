@@ -11,7 +11,7 @@ const sortWith = (fns, arr) =>
  * @function
  * @since v0.2.2
  * @category Array
- * @sig (Array -> Function) -> Array -> Array
+ * @sig [(a, a) -> Number] -> [a] -> [a]
  * @description
  * Sorts an array based on the functions passed it, will go through the functions in order
  * and use ties to the next function in order to break ties
@@ -20,7 +20,7 @@ const sortWith = (fns, arr) =>
  * @return {Array} A new and sorted array
  *
  * @example
- * import { sortWith } from 'kyanite'
+ * import { ascendBy, descendBy, sortWith } from 'kyanite'
  *
  * const data = [{name: 'alice', age: 40}, {name: 'bob', age: 30}, {name: 'clara', age: 40}]
  * sortWith([
@@ -35,7 +35,7 @@ const sortWith = (fns, arr) =>
  *   ascendBy(x => x.name)
  * ])
  *
- * ageNameSort(data) // =>[{name: 'alice', age: 40}, {name: 'clara', age: 40}, {name: 'bob', age: 30}]
+ * ageNameSort(data) // => [{name: 'alice', age: 40}, {name: 'clara', age: 40}, {name: 'bob', age: 30}]
  */
 export default /** @type {{
   <T = any>(fns: ReadonlyArray<(a: T, b: T) => number>): (arr: ReadonlyArray<T>) => T[]

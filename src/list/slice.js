@@ -29,7 +29,7 @@ const slice = (a, b, list) => /** @type {any} */ (list.slice(a, b))
  * const slicer = slice(1, 3)
  *
  * slicer([1, 2, 3, 4, 5]) // => [2, 3]
- * slicer('kyanite') // => 'yan'
+ * slicer('kyanite') // => 'ya'
  */
 export default /** @type {{
   (a: number): {

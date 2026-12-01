@@ -1,6 +1,6 @@
 import _curry2 from '../_internals/_curry2.js'
 
-/** @private @type {(from: number, tp: number) => number[]} */
+/** @private @type {(from: number, to: number) => number[]} */
 const range = (from, to) => {
   const result = []
 
@@ -28,9 +28,9 @@ const range = (from, to) => {
  * range(3, 7) // => [3, 4, 5, 6]
  * range(0, 3) // => [0, 1, 2]
  * range(0, 0) // => []
- * range(NaN) // => []
+ * range(NaN, 3) // => []
  */
 export default /** @type {{
   (from: number): (to: number) => number[]
-  (from: number, tp: number): number[]
+  (from: number, to: number): number[]
 }} */ (_curry2(range))

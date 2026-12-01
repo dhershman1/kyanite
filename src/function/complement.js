@@ -9,11 +9,12 @@ const complement = (fn, a) => not(fn(a))
  * @function
  * @since v0.1.0
  * @category Function
+ * @sig (a -> Boolean) -> a -> Boolean
  * @description
  * Takes a function and returns the opposite boolean value of what the predicate returns
  * @param {Function} fn The function we want to apply the complement of
  * @param {Any} a The value our functionality is being ran against
- * @return {Function} Returns the opposite function back
+ * @return {Boolean} The opposite of what the function returned
  *
  * @example
  * import { complement } from 'kyanite'

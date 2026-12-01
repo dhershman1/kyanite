@@ -25,12 +25,12 @@ const map = (fn, list) => {
  * @sig (a -> b) -> [a] -> [b]
  * @description
  * Takes a function and applies it to all of the values within the provided list,
- * and brings back a new list of the same type.
+ * and brings back a new array of the results.
  *
  * When it's used with `transduce` or `into`, `map(fn)` changes each value as it passes through instead of building a new list
- * @param {Function} fn The function to run against the values in our functor
+ * @param {Function} fn The function to run against the values in our list
  * @param {Array} list The list to iterate through
- * @return {Array} The new Array or Object that was created
+ * @return {Array} A new array of the changed values
  *
  * @example
  * import { into, map, take } from 'kyanite'

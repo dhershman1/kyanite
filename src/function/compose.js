@@ -9,7 +9,7 @@ const compose = (fn, gn, a) =>
  * @function
  * @since v0.9.0
  * @category Function
- * @sig (a -> b) -> (b -> c) -> a -> c
+ * @sig (b -> c) -> (a -> b) -> a -> c
  * @description Applies value through two functions, from right to left, also known as the B combinator
  * @param {Function} fn The second function to apply to our result of the first
  * @param {Function} gn The first function to run against the data

@@ -17,14 +17,15 @@ const divide = (a, b) => b / a
  * @example
  * import { divide } from 'kyanite'
  *
- * divide(2, 1) // => 2
+ * divide(2, 10) // => 5
+ * divide(2, 1) // => 0.5
  *
  * // It's also curried
  *
- * const div = divide(15)
+ * const half = divide(2)
  *
- * div(3) // => 5
- * div(5) // => 3
+ * half(10) // => 5
+ * half(5) // => 2.5
  */
 export default /** @type {{
   (a: number): (b: number) => number

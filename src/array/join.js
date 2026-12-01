@@ -8,7 +8,7 @@ const join = (str, list) => list.join(str)
  * @function
  * @since v0.4.0
  * @category Array
- * @sig String a -> Array String
+ * @sig String -> [String] -> String
  * @description
  * Joins together an array of strings with whatever string was passed in
  * @param {String} str The string we want to use for the join

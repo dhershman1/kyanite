@@ -17,10 +17,10 @@ const difference = arrs => {
  * @since v0.1.0
  * @function
  * @category Array
- * @sig [*] -> [*] -> [*]
- * @description Returns a new array of values that are not contained within any of the arrays
+ * @sig [[a]] -> [a]
+ * @description Returns a new array of the values that only show up in one of the arrays
  * @param {Array} arrs The array of arrays we want to get the difference of
- * @return {Array} An array of elements that are not present in all of the arrays
+ * @return {Array} An array of the values found in only one of the arrays
  *
  * @example
  * import { difference } from 'kyanite'

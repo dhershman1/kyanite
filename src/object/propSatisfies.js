@@ -12,9 +12,9 @@ const propSatisfies = (pred, key, obj) =>
  * @sig (a -> Boolean) -> String -> { String: a } -> Boolean
  * @description Pulls a values from an object and then passes it to a predicate function
  * @param {Function} pred The predicate function to run on the value that comes back from the object
- * @param {Array} key The key to pull from the provided object
+ * @param {String|Number} key The key to pull from the provided object
  * @param {Object} obj The object to pull from
- * @return {Any} true if the found value satifies the given predicate, false otherwise
+ * @return {Boolean} true if the found value satisfies the given predicate, false otherwise
  *
  * @example
  * import { propSatisfies } from 'kyanite'

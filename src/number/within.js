@@ -10,8 +10,8 @@ const within = (min, max, n) => min < n && max > n
  * @category Number
  * @sig Number -> Number -> Number -> Boolean
  * @description Checks to see if a number is between two other numbers (exclusive)
- * @param {Number} min The number our value should be greater than or equal too
- * @param {Number} max The number our value should be less than or equal too
+ * @param {Number} min The number our value should be greater than
+ * @param {Number} max The number our value should be less than
  * @param {Number} n The value to compare with
  * @return {Boolean} Whether or not the provided number is between the other two numbers
  * @example

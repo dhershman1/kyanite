@@ -22,7 +22,7 @@ const mean = x => divide(length(x), _reduce(add, 0, x))
  * mean([1, 2, 3, 2]) // => 2
  * mean([2]) // => 2
  * mean([]) // => NaN
- * mean() // => Ref Error
+ * mean() // => TypeError
  */
 export default /** @type {{
   (x: ReadonlyArray<number>): number

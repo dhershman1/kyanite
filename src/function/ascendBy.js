@@ -28,14 +28,14 @@ const ascendBy = (fn, a, b) => ascend(fn(a), fn(b))
  *
  * // It's also curried
  *
- * const desc = ascendBy(x => x.name)
+ * const asc = ascendBy(x => x.name)
  *
  * [
  *  { name: 'bob' },
  *  { name: 'amanda' },
  *  { name: 'carl' },
  *  { name: 'amanda' }
- * ].sort(desc) // => [{ name: 'amanda' }, { name: 'amanda' }, { name: 'bob' }, { name: 'carl' }]
+ * ].sort(asc) // => [{ name: 'amanda' }, { name: 'amanda' }, { name: 'bob' }, { name: 'carl' }]
  */
 export default /** @type {{
   <T = any>(fn: (obj: T) => any): {

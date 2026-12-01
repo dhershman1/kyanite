@@ -15,9 +15,9 @@ const insert = (i, d, arr) => {
  * @function
  * @since v0.1.0
  * @category Array
- * @sig Number -> [a] -> [a]
- * @description Insert an item in a certain index of an array
- * @param  {Number} i The index number to remove from
+ * @sig Number -> a -> [a] -> [a]
+ * @description Insert an item in a certain index of an array, an index out of bounds adds it to the end
+ * @param  {Number} i The index to insert the data at
  * @param  {Any} d The data we are going to be inserting
  * @param  {Array} arr The array to insert into
  * @return {Array} A new array with the inserted data

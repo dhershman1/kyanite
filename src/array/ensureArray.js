@@ -21,7 +21,7 @@ const ensureArray = x => {
  * @sig * -> [*]
  * @description
  * Ensures that the value passed in is an array, if not it will make it an array or
- * pass back an empty array if the value if undefined/null
+ * pass back an empty array if the value is undefined/null
  * @param {Any} x The value to ensure
  * @return {Array} Returns a new array
  *

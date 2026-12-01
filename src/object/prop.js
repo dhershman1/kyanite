@@ -11,12 +11,12 @@ const prop = (p, obj) => obj ? /** @type {any} */ (obj)[p] : undefined
  * @sig k -> {k: v} -> v | Undefined
  * @description
  * Brings back the indicated property of an object if it exists
- * @param {Array} p The array path of the property we are looking for
+ * @param {String|Number} p The key of the property we are looking for
  * @param {Object} obj The object to search through
  * @return {Any} The value that exists at 'obj.p'
  *
  * @example
- * import { prop } from 'kyanite'
+ * import { map, prop } from 'kyanite'
  *
  * prop('thing', { thing: 'test' }) // => 'test'
  * prop('thing', {}) // => undefined

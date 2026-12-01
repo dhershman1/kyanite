@@ -20,7 +20,7 @@ const mod = (a, b) => {
  * @description Behaves like the modulo operator should mathematically, unlike the `%` operator. The arguments are required to be integers and will return NaN when the modulus is zero or negative.
  * @param {Number} a The dividend
  * @param {Number} b The modulus
- * @return {Number} The result of `b mod a`
+ * @return {Number} The result of `a mod b`
  *
  * @example
  * import { mod } from 'kyanite'

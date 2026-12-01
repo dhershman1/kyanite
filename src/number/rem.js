@@ -10,8 +10,8 @@ const rem = (a, b) => b % a
  * @category Number
  * @sig Number -> Number -> Number
  * @description Takes two numbers and gets the remainder from the division
- * @param {Number} a The dividend of the division problem
- * @param {Number} b The divisor which the dividend will be divided by
+ * @param {Number} a The divisor which the dividend will be divided by
+ * @param {Number} b The dividend of the division problem
  * @return {Number} The remainder of the two numbers
  * @example
  * import { rem } from 'kyanite'

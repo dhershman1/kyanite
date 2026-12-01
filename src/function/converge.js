@@ -19,10 +19,11 @@ const converge = (convFn, fns, data) =>
  * @example
  * import { converge, divide, length, sum } from 'kyanite'
  *
- * converge(divide, [sum, length], [1, 2, 3, 4, 5, 6, 7]) // => 4
+ * // divide takes the divisor first, so length comes before sum
+ * converge(divide, [length, sum], [1, 2, 3, 4, 5, 6, 7]) // => 4
  *
  * // It's also curried
- * const fn = converge(divide, [sum, length])
+ * const fn = converge(divide, [length, sum])
  *
  * fn([1, 2, 3, 4, 5, 6, 7]) // => 4
  * fn([1, 2, 3]) // => 2
