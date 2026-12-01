@@ -20,3 +20,20 @@ test('minBy -- It is curried', () => {
 
   assert.deepEqual(result, { size: 2 })
 })
+
+test('minBy -- Returns undefined for an empty list, like min', () => {
+  assert.equal(minBy(x => x, []), undefined)
+  assert.equal(minBy(x => x, new Set()), undefined)
+})
+
+test('minBy -- Works with any iterable', () => {
+  assert.deepEqual(minBy(x => x.v, new Set([{ v: 2 }, { v: 3 }, { v: 1 }])), { v: 1 })
+})
+
+test('minBy -- Keeps the first value on a tie, and calls fn once per value', () => {
+  let calls = 0
+  const result = minBy(x => { calls++; return x.v }, [{ v: 1, id: 'a' }, { v: 1, id: 'b' }])
+
+  assert.equal(result.id, 'a')
+  assert.equal(calls, 2)
+})

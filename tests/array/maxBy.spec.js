@@ -20,3 +20,20 @@ test('maxBy -- It is curried', () => {
 
   assert.deepEqual(result, { size: 6 })
 })
+
+test('maxBy -- Returns undefined for an empty list, like max', () => {
+  assert.equal(maxBy(x => x, []), undefined)
+  assert.equal(maxBy(x => x, new Set()), undefined)
+})
+
+test('maxBy -- Works with any iterable', () => {
+  assert.deepEqual(maxBy(x => x.v, new Set([{ v: 2 }, { v: 3 }, { v: 1 }])), { v: 3 })
+})
+
+test('maxBy -- Keeps the first value on a tie, and calls fn once per value', () => {
+  let calls = 0
+  const result = maxBy(x => { calls++; return x.v }, [{ v: 1, id: 'a' }, { v: 1, id: 'b' }])
+
+  assert.equal(result.id, 'a')
+  assert.equal(calls, 2)
+})

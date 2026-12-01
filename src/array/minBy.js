@@ -1,8 +1,27 @@
 import _curry2 from '../_internals/_curry2.js'
 /** @import { Ord } from '../_internals/_types.js' */
 
-/** @private @type {<T = any>(fn: (a: T) => Ord, a: ReadonlyArray<T>) => T} */
-const minBy = (fn, list) => list.reduce((a, b) => fn(a) <= fn(b) ? a : b)
+/** @private @type {<T = any>(fn: (a: T) => Ord, list: Iterable<T>) => T | undefined} */
+const minBy = (fn, list) => {
+  let found = false
+  /** @type {any} */
+  let best
+  /** @type {any} */
+  let bestKey
+
+  // fn runs once per value, and on a tie the first value found is kept
+  for (const x of list) {
+    const key = fn(x)
+
+    if (!found || key < bestKey) {
+      found = true
+      best = x
+      bestKey = key
+    }
+  }
+
+  return best
+}
 
 /**
  * @name minBy
@@ -11,16 +30,17 @@ const minBy = (fn, list) => list.reduce((a, b) => fn(a) <= fn(b) ? a : b)
  * @category Array
  * @sig (a -> b) -> [a] -> a
  * @description
- * Finds the minimum value in an array by applying a provided function to the value first before comparing it
+ * Finds the minimum value in an array by applying a provided function to the value first before comparing it, like `min` an empty array gives back undefined
  * @param {Function} fn The function to apply to each value of the array
- * @param {Array} list The Array to iterate through
- * @return {Any} The found or "deemed" minimum value of the array
+ * @param {Array|Iterable} list The Array (or any iterable) to iterate through
+ * @return {Any} The found or "deemed" minimum value of the array, or undefined for an empty array
  *
  * @example
  * import { minBy } from 'kyanite'
  *
  * minBy(x => x.size, [{ size: 4 }, { size: 2 }, { size: 6 }, { size: 3 }]) // => { size: 2 }
  * minBy(x => x.alpha, [{ alpha: 'b' }, { alpha: 'c' }, { alpha: 'a' }]) // => { alpha: 'a' }
+ * minBy(x => x.size, []) // => undefined
  *
  * // It's also curried
  *
@@ -29,6 +49,6 @@ const minBy = (fn, list) => list.reduce((a, b) => fn(a) <= fn(b) ? a : b)
  * m([{ size: 4 }, { size: 2 }, { size: 6 }, { size: 3 }]) // => { size: 2 }
  */
 export default /** @type {{
-  <T = any>(fn: (a: T) => Ord): (a: ReadonlyArray<T>) => T
-  <T = any>(fn: (a: T) => Ord, a: ReadonlyArray<T>): T
+  <T = any>(fn: (a: T) => Ord): (list: Iterable<T>) => T | undefined
+  <T = any>(fn: (a: T) => Ord, list: Iterable<T>): T | undefined
 }} */ (_curry2(minBy))
