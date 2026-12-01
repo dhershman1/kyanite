@@ -14,3 +14,8 @@ test('factors -- Handles invalid data', () => {
   assert.deepEqual(factors(), [], 'Empty array for undefined')
   assert.deepEqual(factors(NaN), [], 'Empty array for NaN')
 })
+
+test('factors -- Negative numbers have the same factors as their positive counterpart', () => {
+  assert.deepEqual(factors(-36), [1, 2, 3, 4, 6, 9, 12, 18, 36])
+  assert.deepEqual(factors(-5), [1, 5])
+})
