@@ -1,6 +1,6 @@
 // Type tests for public types that were corrected to match what the functions return at runtime
 import {
-  adjust, any, applyN, chunk, difference, findIndex, fold, has, isNil, keys, match, multiples,
+  adjust, any, applyN, chunk, difference, findIndex, fold, has, isNil, keys, match, max, min, multiples,
   omitBy, path, pickBy, pluck, plan, prop, unless, when, whole, zip
 } from '../../src/index.js'
 import { expectType } from './helpers.js'
@@ -84,3 +84,7 @@ applyN((a: number, b: number) => a + b, ['a', 'b'])
 expectType<boolean>()(has(2, [1, 2, 3]))
 expectType<boolean>()(has('a', new Map([['a', 1]])))
 expectType<boolean>()(has('a')({ a: 1 }))
+
+// max and min take any iterable, like they do at runtime
+expectType<number | undefined>()(max(new Set([1, 3, 2])))
+expectType<string | undefined>()(min(['b', 'a']))
