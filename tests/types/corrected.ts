@@ -1,7 +1,8 @@
 // Type tests for public types that were corrected to match what the functions return at runtime
 import {
-  adjust, any, applyN, chunk, difference, findIndex, fold, has, isNil, keys, match, max, min, multiples,
-  omitBy, path, pickBy, pluck, plan, prop, unless, when, whole, zip
+  adjust, and, any, applyN, chunk, concat, difference, drop, dropLast, dropWhile, every, findIndex, fold,
+  groupBy, gt, gte, has, isNil, keys, lcm, lt, lte, match, max, memoizeWith, min, multiples, nth, omitBy,
+  or, path, pick, pickBy, pluck, plan, prop, reduce, take, takeLast, takeWhile, unless, when, whole, zip
 } from '../../src/index.js'
 import { expectType } from './helpers.js'
 
@@ -88,3 +89,67 @@ expectType<boolean>()(has('a')({ a: 1 }))
 // max and min take any iterable, like they do at runtime
 expectType<number | undefined>()(max(new Set([1, 3, 2])))
 expectType<string | undefined>()(min(['b', 'a']))
+
+// groupBy keys can be numbers, like countBy
+expectType<{ [index: string]: number[] }>()(groupBy(Math.floor, [4.2, 6.1, 6.4]))
+
+// reduce takes any iterable
+expectType<number[]>()(reduce((val: number, acc: number[]) => acc.concat(val * 2), [] as number[], new Set([1, 2, 3])))
+
+// lcm is curried
+expectType<number>()(lcm(90)(70))
+
+// gt, gte, lt, and lte compare anything orderable, not only numbers
+expectType<boolean>()(gt('a', 'b'))
+expectType<boolean>()(gte(1)(2))
+expectType<boolean>()(lt(new Date(1), new Date(2)))
+expectType<boolean>()(lte('a')('b'))
+
+// concat joins an array value in, and strings stay strings
+expectType<number[]>()(concat([4, 5], [1, 2, 3]))
+expectType<number[]>()(concat(4, [1, 2, 3]))
+expectType<number[]>()(concat([4])([1, 2, 3]))
+expectType<string>()(concat('bar', 'foo'))
+expectType<string>()(concat('bar')('foo'))
+
+// take, drop, and friends give back a string for a string and an array for an array
+expectType<number[]>()(take(2, [1, 2, 3]))
+expectType<string>()(take(2, 'abc'))
+expectType<string>()(take(2)('abc'))
+expectType<number[]>()(drop(1, [1, 2, 3]))
+expectType<string>()(drop(1)('abc'))
+expectType<number[]>()(takeLast(2, [1, 2, 3]))
+expectType<string>()(takeLast(2)('abc'))
+expectType<number[]>()(dropLast(2)([1, 2, 3]))
+expectType<string>()(dropLast(2, 'abc'))
+expectType<number[]>()(takeWhile((n: number) => n < 3, [1, 2, 3]))
+expectType<string>()(takeWhile((c: string) => c !== 'c', 'abc'))
+expectType<number[]>()(dropWhile((n: number) => n < 3)([1, 2, 3]))
+expectType<string>()(dropWhile((c: string) => c === 'a', 'abc'))
+
+// every accepts readonly lists
+const readonlyList: readonly number[] = [1, 2]
+expectType<boolean>()(every((n: number) => n > 0, readonlyList))
+
+// memoizeWith is curried
+const memoAdd = memoizeWith((a: number, b: number) => `${a}-${b}`)((a: number, b: number) => a + b)
+expectType<number>()(memoAdd(1, 2))
+// @ts-expect-error the memoized function takes the same arguments as the key function
+memoAdd('1', 2)
+
+// nth works on strings
+expectType<string | undefined>()(nth(1, 'abc'))
+expectType<string | undefined>()(nth(1)('abc'))
+expectType<number | undefined>()(nth(1, [1, 2]))
+
+// pick gives back only the picked keys
+const picked = pick(['a', 'c'], { a: 1, b: 'x', c: true })
+expectType<{ a: number, c: boolean }>()(picked)
+// @ts-expect-error b wasn't picked
+picked.b // eslint-disable-line no-unused-expressions
+expectType<{ a: number }>()(pick(['a', 'z'])({ a: 1, b: 2 }))
+
+// and and or give back one of their values, not always a boolean
+expectType<number | string>()(and(0, 'x'))
+expectType<boolean>()(and(true, false))
+expectType<number | string>()(or(0)('x'))
