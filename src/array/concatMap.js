@@ -31,11 +31,11 @@ const concatMap = (fn, arr) => {
  * @category Array
  * @sig (* -> b) -> [a] -> [b]
  * @description Take an array and concats the values into a new array after applying the function
+ *
+ * When it's used with `transduce` or `into`, `concatMap(fn)` passes along each item of the array `fn` gives back, one at a time
  * @param {Function} fn The function to be applied to each value
  * @param {Array} arr The array to concat together
  * @return {Array} A newly created array of the concated values
- *
- * When it's used with `transduce` or `into`, `concatMap(fn)` passes along each item of the array `fn` gives back, one at a time
  *
  * @example
  * import { concatMap, identity, into, take } from 'kyanite'

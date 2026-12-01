@@ -27,11 +27,11 @@ const uniqBy = (fn, list) => {
  * @category Array
  * @sig (a -> b) -> Array a -> Array a
  * @description Returns an array of unique values from the applied function
+ *
+ * When it's used with `transduce` or `into`, `uniqBy(fn)` only passes along the first value for each result of `fn`
  * @param {Function} fn The function to apply
  * @param {Array} list The list to sift through
  * @return {Array} An array of unique values from the provided function
- *
- * When it's used with `transduce` or `into`, `uniqBy(fn)` only passes along the first value for each result of `fn`
  *
  * @example
  * import { into, take, uniqBy } from 'kyanite'

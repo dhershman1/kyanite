@@ -13,11 +13,11 @@ const drop = (i, list) => list.slice(Math.max(0, i), Infinity)
  * @category Array
  * @sig Number -> [a] -> [a]
  * @description Starts at a at desired index and pulls the values from that point until the end
+ *
+ * When it's used with `transduce` or `into`, `drop(i)` skips the first `i` values and passes along the rest
  * @param {Number} i The index we want the slice to start at
  * @param {Array} list The array we want to drop from
  * @return {Array} An array with the indicated values removed from the array
- *
- * When it's used with `transduce` or `into`, `drop(i)` skips the first `i` values and passes along the rest
  *
  * @example
  * import { drop, into, map } from 'kyanite'

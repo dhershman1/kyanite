@@ -12,10 +12,10 @@ const uniq = uniqBy(identity)
  * @category Array
  * @sig (a -> b) -> Array a -> Array a
  * @description Returns an array of unique values from the applied function
- * @param {Array} list The list to sift through
- * @return {Array} An array of uniq values from the provided function
  *
  * When it's used with `transduce` or `into`, pass `uniq` itself (it already takes just the list), and only the first of each value is passed along
+ * @param {Array} list The list to sift through
+ * @return {Array} An array of uniq values from the provided function
  *
  * @example
  * import { into, map, uniq } from 'kyanite'

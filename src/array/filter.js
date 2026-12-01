@@ -16,11 +16,11 @@ const filter = (fn, arr) =>
  * @category Array
  * @sig (a -> Boolean) -> [a] -> [a]
  * @description Filter through a filterable data piece using the provided function
+ *
+ * When it's used with `transduce` or `into`, `filter(fn)` only lets the values that pass through instead of building a new list
  * @param {Function} fn The predicate function to run on our values
  * @param {Array} arr The filterable list to go through
  * @return {Array} Returns a new Array based on the type of list provided
- *
- * When it's used with `transduce` or `into`, `filter(fn)` only lets the values that pass through instead of building a new list
  * @example
  * import { filter, into, map } from 'kyanite'
  *

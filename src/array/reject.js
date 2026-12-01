@@ -15,11 +15,11 @@ const reject = (fn, arr) => filter(complement(fn), arr)
  * @sig (a -> Boolean) -> Array [a] -> Array [a]
  * @description
  * Iterate through a list and reject any value that does not pass the provided function
+ *
+ * When it's used with `transduce` or `into`, `reject(fn)` drops the values that pass instead of building a new list
  * @param {Function} fn The predicate function to run on our values
  * @param {Array} arr The filterable list to go through
  * @return {Array} Returns a new Array of values that were not rejected
- *
- * When it's used with `transduce` or `into`, `reject(fn)` drops the values that pass instead of building a new list
  *
  * @example
  * import { into, map, reject } from 'kyanite'

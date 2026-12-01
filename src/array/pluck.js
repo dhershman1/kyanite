@@ -15,11 +15,11 @@ const pluck = (p, list) =>
  * @category Array
  * @sig String -> Array -> Array
  * @description Returns a new array by plucking the same named property off all objects in the array supplied
+ *
+ * When it's used with `transduce` or `into`, `pluck(p)` passes along the property from each value instead of building a new list
  * @param {String|Number} p The key to pluck the value of
  * @param {Array} list The list of objects to map through
  * @return {Array} A new array of values plucked from our original list
- *
- * When it's used with `transduce` or `into`, `pluck(p)` passes along the property from each value instead of building a new list
  *
  * @example
  * import { filter, into, pluck } from 'kyanite'

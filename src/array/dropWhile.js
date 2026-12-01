@@ -19,11 +19,11 @@ const dropWhile = (fn, arr) => {
  * @category Array
  * @sig (a -> Boolean) -> [a] -> [a]
  * @description Runs through an array and drops values so long as the function used returns true once the function returns false iteration will stop
+ *
+ * When it's used with `transduce` or `into`, `dropWhile(fn)` skips values until one fails, then passes along that value and every one after it
  * @param {Function} fn The function to apply per iteration
  * @param {Array} arr The array of data to iterate through
  * @return {Array} A new array without the dropped values
- *
- * When it's used with `transduce` or `into`, `dropWhile(fn)` skips values until one fails, then passes along that value and every one after it
  *
  * @example
  * import { dropWhile, into, map } from 'kyanite'

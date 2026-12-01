@@ -18,11 +18,11 @@ const takeWhile = (fn, arr) => {
  * @category Array
  * @sig (a -> Boolean) -> Array [a] -> Array [a]
  * @description Takes values from an array and puts them into a new array while the function parameter returns true
+ *
+ * When it's used with `transduce` or `into`, `takeWhile(fn)` passes values along until one fails, then stops, nothing after it is looked at
  * @param {Function} fn The function ran against each value within the array should return a boolean
  * @param {Array} arr The array to take from
  * @return {Array} A new array of data that passed the param function
- *
- * When it's used with `transduce` or `into`, `takeWhile(fn)` passes values along until one fails, then stops, nothing after it is looked at
  *
  * @example
  * import { into, map, takeWhile } from 'kyanite'
