@@ -1,13 +1,32 @@
 import _appendǃ from '../_internals/_appendǃ.js'
 
+/** @private @type {(n: number) => number[]} */
+const factors = (n = 0) => {
+  // Negative numbers have the same factors as their positive counterpart
+  const x = Math.abs(n)
+  /** @type {number[]} */
+  const factors = []
+  let quotient = 0
+
+  for (let i = 1; i <= x; i++) {
+    quotient = x / i
+
+    if (quotient === Math.floor(quotient)) {
+      _appendǃ(factors, i)
+    }
+  }
+
+  return factors
+}
+
 /**
  * @name factors
  * @function
  * @since v0.8.3
  * @category Number
  * @sig Number -> Array
- * @description Takes a number and builds an array of factors for that number
- * @param {Number} x The number it should find the factors of
+ * @description Takes a number and builds an array of the positive factors for that number, a negative number has the same factors as its positive counterpart
+ * @param {Number} n The number it should find the factors of
  * @return {Array} A new array which will contain the valid factors of the given number
  * @example
  * import { factors } from 'kyanite'
@@ -30,20 +49,6 @@ import _appendǃ from '../_internals/_appendǃ.js'
  * negativeFactors(-36) // => [-1, -2, -3, -4, -6, -9, -12, -18, -36]
  * negativeFactors(36) // => [-1, -2, -3, -4, -6, -9, -12, -18, -36]
  */
-
-const factors = (x = 0) => {
-  const factors = []
-  let quotient = 0
-
-  for (let i = 1; i <= x; i++) {
-    quotient = x / i
-
-    if (quotient === Math.floor(quotient)) {
-      _appendǃ(factors, i)
-    }
-  }
-
-  return factors
-}
-
-export default factors
+export default /** @type {{
+  (n: number): number[]
+}} */ (factors)

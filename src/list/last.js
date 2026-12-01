@@ -1,3 +1,6 @@
+/** @private @type {(x: ArrayLike<any>) => any} */
+const last = x => x[x.length - 1]
+
 /**
  * @name last
  * @function
@@ -5,7 +8,7 @@
  * @category List
  * @sig
  * [a] -> a | Undefined
- * String -> String
+ * String -> String | Undefined
  * @description Grabs the last index of a list
  * @param  {Array|String} x The list or string we want to use
  * @return {Any} Returns whatever was the last piece of our list
@@ -16,6 +19,8 @@
  * const arr = last([1, 3]) // => 3
  * const str = last('abc') // => 'c'
  */
-const last = x => x[x.length - 1]
-
-export default last
+export default /** @type {{
+  (x: string): string
+  (x: readonly []): undefined
+  <T = any>(x: readonly T[]): T | undefined
+}} */ (last)

@@ -4,13 +4,18 @@ import _reduce from '../_internals/_reduce.js'
 import defaultTo from '../function/defaultTo.js'
 import keys from './keys.js'
 
+/** @private @type {<V = any>(def: { [key: string]: V }, obj: any) => any} */
+const withDefaults = (def, obj) =>
+  _reduce((k, acc) =>
+    _assocǃ(acc, k, defaultTo(def[k], obj[k])), {}, keys(def))
+
 /**
  * @name withDefaults
  * @function
  * @since v1.0.0
  * @category Object
  * @sig Object { k: v } -> Object { k: v } -> Object { k: v }
- * @description Fills in non exsistent property values (null, undefined, and NaN) with the provided defaults.
+ * @description Fills in non existent property values (null, undefined, and NaN) with the provided defaults.
  * @param {Object} def An object containing the desired default values
  * @param {Object} obj The data object to check
  * @return {Object} A new object with filled in defaults if needed
@@ -28,8 +33,7 @@ import keys from './keys.js'
  * fn({ a: 12 }) // => { a: 12, b: 2, c: 3 }
  * fn({}) // => { a: 1, b: 2, c: 3 }
  */
-const withDefaults = (def, obj) =>
-  _reduce((k, acc) =>
-    _assocǃ(acc, k, defaultTo(def[k], obj[k])), {}, keys(def))
-
-export default _curry2(withDefaults)
+export default /** @type {{
+  <V = any>(def: { [key: string]: V }): (obj: any) => any
+  <V = any>(def: { [key: string]: V }, obj: any): any
+}} */ (_curry2(withDefaults))

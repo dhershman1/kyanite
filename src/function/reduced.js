@@ -1,4 +1,5 @@
 import _reduced from '../_internals/_reduced.js'
+/** @import { Reduced } from '../_internals/_types.js' */
 
 /**
  * @name reduced
@@ -9,11 +10,11 @@ import _reduced from '../_internals/_reduced.js'
  * @description
  * Used to optimize reduce iterations, can be used to short circuit a reduce without needing to iterate an entire array
  * The returned value should be considered as a black box, it is not guaranteed to be stable
- * This optimization only works with `reduce`, and `reduceRight` currently
+ * This optimization works with `reduce`, `reduceRight`, and `transduce` (including inside a transducer chain)
  * @param {Any} x The data that is considered reduced
  * @return {Any} The wrapped value
  * @example
- * import { compose, inc, dec, pipe, reduce, reduced, when } from 'kyanite'
+ * import { compose, dec, gt, inc, lt, pipe, reduce, reduced, when } from 'kyanite'
  *
  * reduce((item, acc) =>
  *   item > 3 ? reduced(acc) : acc.concat(item), [], [1, 2, 3, 4, 5]) // => [1, 2, 3]
@@ -30,4 +31,6 @@ import _reduced from '../_internals/_reduced.js'
  * fn(20) // => 19
  * fn(10) // => 10
  */
-export default _reduced
+export default /** @type {{
+  <T = any>(x: T): Reduced<T>
+}} */ (_reduced)

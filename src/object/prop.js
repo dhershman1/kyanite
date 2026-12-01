@@ -1,5 +1,8 @@
 import _curry2 from '../_internals/_curry2.js'
 
+/** @private @type {<P extends PropertyKey, T>(p: P, obj: T) => P extends keyof NonNullable<T> ? NonNullable<T>[P] | (T extends null | undefined ? undefined : never) : undefined} */
+const prop = (p, obj) => obj ? /** @type {any} */ (obj)[p] : undefined
+
 /**
  * @name prop
  * @function
@@ -8,12 +11,12 @@ import _curry2 from '../_internals/_curry2.js'
  * @sig k -> {k: v} -> v | Undefined
  * @description
  * Brings back the indicated property of an object if it exists
- * @param {Array} p The array path of the property we are looking for
+ * @param {String|Number} p The key of the property we are looking for
  * @param {Object} obj The object to search through
  * @return {Any} The value that exists at 'obj.p'
  *
  * @example
- * import { prop } from 'kyanite'
+ * import { map, prop } from 'kyanite'
  *
  * prop('thing', { thing: 'test' }) // => 'test'
  * prop('thing', {}) // => undefined
@@ -25,6 +28,7 @@ import _curry2 from '../_internals/_curry2.js'
  *
  * proper({ a: 1, b: 2 }) // => 1
  */
-const prop = (p, obj) => obj ? obj[p] : undefined
-
-export default _curry2(prop)
+export default /** @type {{
+  <P extends PropertyKey>(p: P): <T>(obj: T) => P extends keyof NonNullable<T> ? NonNullable<T>[P] | (T extends null | undefined ? undefined : never) : undefined
+  <P extends PropertyKey, T>(p: P, obj: T): P extends keyof NonNullable<T> ? NonNullable<T>[P] | (T extends null | undefined ? undefined : never) : undefined
+}} */ (_curry2(prop))

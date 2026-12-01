@@ -2,17 +2,20 @@ import _curry3 from '../_internals/_curry3.js'
 import adjust from './adjust.js'
 import always from '../function/always.js'
 
+/** @private @type {<T = any>(index: number, val: any, list: ReadonlyArray<T>) => T[]} */
+const update = (idx, val, list) => adjust(idx, always(val), list)
+
 /**
  * @name update
  * @function
  * @since v0.1.0
  * @category Array
- * @sig Number -> a -> [b] -> [c]
- * @description Add an item to an array within a certain index of the array
- * @param  {Number} idx The index number to add at
- * @param  {Any} val What we want to add to our array
+ * @sig Number -> a -> [a] -> [a]
+ * @description Replaces the value at an index of an array, a negative index counts back from the end
+ * @param  {Number} idx The index of the value to replace
+ * @param  {Any} val The value to put in its place
  * @param  {Array} list The array in question
- * @return {Array} Returns the modified array
+ * @return {Array} A new array with the value replaced, or a copy of the array if the index is out of bounds
  *
  * @example
  * import { update } from 'kyanite'
@@ -32,6 +35,11 @@ import always from '../function/always.js'
  * const val = index(10)
  * val([1, 2, 3]) // => [1, 2, 10]
  */
-const update = (idx, val, list) => adjust(idx, always(val), list)
-
-export default _curry3(update)
+export default /** @type {{
+  (index: number): {
+    (val: any): <T = any>(list: ReadonlyArray<T>) => T[]
+    <T = any>(val: any, list: ReadonlyArray<T>): T[]
+  }
+  (index: number, val: any): <T = any>(list: ReadonlyArray<T>) => T[]
+  <T = any>(index: number, val: any, list: ReadonlyArray<T>): T[]
+}} */ (_curry3(update))

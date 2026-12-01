@@ -2,12 +2,17 @@ import _curry2 from '../_internals/_curry2.js'
 import _appendǃ from '../_internals/_appendǃ.js'
 import _reduce from '../_internals/_reduce.js'
 
+/** @private @type {<T = any>(fn: (a: T) => boolean, list: ReadonlyArray<T>) => [T[], T[]]} */
+const partition = (fn, list) =>
+  _reduce((v, [pass, fail]) =>
+    fn(v) ? [_appendǃ(pass, v), fail] : [pass, _appendǃ(fail, v)], [[], []], list)
+
 /**
  * @name partition
  * @function
  * @since v0.1.0
  * @category Array
- * @sig Filterable f => (a -> Boolean) -> f a -> [f a, f a]
+ * @sig (a -> Boolean) -> [a] -> [[a], [a]]
  * @description
  * Takes a predicate function and an array of data and returns the pair
  * One contains the data which passes the predicate function, the other is the values that did not
@@ -19,16 +24,17 @@ import _reduce from '../_internals/_reduce.js'
  * @example
  * import { partition } from 'kyanite'
  *
- * partition(is(String), ['foo', 'bar', 100]) // => [ ['foo', 'bar'], [100] ]
+ * const isString = x => typeof x === 'string'
+ *
+ * partition(isString, ['foo', 'bar', 100]) // => [ ['foo', 'bar'], [100] ]
  *
  * // Is curried as well
  *
- * const part = partition(is(String))
+ * const part = partition(isString)
  *
  * part(['foo', 'bar', 100]) // => [ ['foo', 'bar'], [100] ]
  */
-const partition = (fn, list) =>
-  _reduce((v, [pass, fail]) =>
-    fn(v) ? [_appendǃ(pass, v), fail] : [pass, _appendǃ(fail, v)], [[], []], list)
-
-export default _curry2(partition)
+export default /** @type {{
+  <T = any>(fn: (a: T) => boolean): (list: ReadonlyArray<T>) => [T[], T[]]
+  <T = any>(fn: (a: T) => boolean, list: ReadonlyArray<T>): [T[], T[]]
+}} */ (_curry2(partition))

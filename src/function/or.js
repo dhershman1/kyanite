@@ -1,5 +1,8 @@
 import _curry2 from '../_internals/_curry2.js'
 
+/** @private @type {<A, B>(a: A, b: B) => A | B} */
+const or = (a, b) => a || b
+
 /**
  * @name or
  * @function
@@ -19,6 +22,7 @@ import _curry2 from '../_internals/_curry2.js'
  * or(true, false) // => true
  * or(false, false) // => false
  */
-const or = (a, b) => a || b
-
-export default _curry2(or)
+export default /** @type {{
+  <A>(a: A): <B>(b: B) => A | B
+  <A, B>(a: A, b: B): A | B
+}} */ (_curry2(or))

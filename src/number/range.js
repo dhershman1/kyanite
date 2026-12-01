@@ -1,5 +1,16 @@
 import _curry2 from '../_internals/_curry2.js'
 
+/** @private @type {(from: number, to: number) => number[]} */
+const range = (from, to) => {
+  const result = []
+
+  for (let i = Number(from), len = Number(to); i < len; i++) {
+    result.push(i)
+  }
+
+  return result
+}
+
 /**
  * @name range
  * @function
@@ -17,16 +28,9 @@ import _curry2 from '../_internals/_curry2.js'
  * range(3, 7) // => [3, 4, 5, 6]
  * range(0, 3) // => [0, 1, 2]
  * range(0, 0) // => []
- * range(NaN) // => []
+ * range(NaN, 3) // => []
  */
-const range = (from, to) => {
-  const result = []
-
-  for (let i = Number(from), len = Number(to); i < len; i++) {
-    result.push(i)
-  }
-
-  return result
-}
-
-export default _curry2(range)
+export default /** @type {{
+  (from: number): (to: number) => number[]
+  (from: number, to: number): number[]
+}} */ (_curry2(range))

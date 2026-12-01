@@ -1,14 +1,19 @@
 import _curry2 from '../_internals/_curry2.js'
 
+/** @import { Ord } from '../_internals/_types.js' */
+
+/** @private @type {(a: Ord, b: Ord) => boolean} */
+const lte = (a, b) => b <= a
+
 /**
  * @name lte
  * @function
  * @since v0.1.0
  * @category Function
  * @sig a -> b -> Boolean
- * @description Checks if a value is less than or equal to the other
- * @param {Any} a Value to determine if it is greater than or equal to the other
- * @param {Any} b Value to compare to see if it is less than or equal to the other
+ * @description Checks if the second value is less than or equal to the first, so `lte(2)` reads as "less than or equal to 2"
+ * @param {Any} a The value to compare against
+ * @param {Any} b The value to check is less than or equal to a
  * @return {Boolean} Based on the outcome of the logic a Boolean
  * @example
  * import { lte } from 'kyanite'
@@ -21,10 +26,11 @@ import _curry2 from '../_internals/_curry2.js'
  *
  * const fn = lte(2)
  *
- * fn(1) // => false
+ * fn(1) // => true
  * fn(2) // => true
- * fn(3) // => true
+ * fn(3) // => false
  */
-const lte = (a, b) => b <= a
-
-export default _curry2(lte)
+export default /** @type {{
+  (a: Ord): (b: Ord) => boolean
+  (a: Ord, b: Ord): boolean
+}} */ (_curry2(lte))

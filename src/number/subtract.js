@@ -1,5 +1,8 @@
 import _curry2 from '../_internals/_curry2.js'
 
+/** @private @type {(a: number, b: number) => number} */
+const subtract = (a, b) => b - a
+
 /**
  * @name subtract
  * @function
@@ -14,15 +17,17 @@ import _curry2 from '../_internals/_curry2.js'
  * @example
  * import { subtract } from 'kyanite'
  *
- * subtract(2, 1) // => 1
+ * subtract(1, 3) // => 2
+ * subtract(2, 1) // => -1
  *
  * // It's also curried
  *
- * const sub = subtract(5)
+ * const minusFive = subtract(5)
  *
- * sub(3) // => 2
- * sub(2) // => 3
+ * minusFive(10) // => 5
+ * minusFive(3) // => -2
  */
-const subtract = (a, b) => b - a
-
-export default _curry2(subtract)
+export default /** @type {{
+  (a: number): (b: number) => number
+  (a: number, b: number): number
+}} */ (_curry2(subtract))

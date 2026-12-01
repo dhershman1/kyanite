@@ -1,4 +1,12 @@
 import _curry2 from '../_internals/_curry2.js'
+import _assocǃ from '../_internals/_assocǃ.js'
+import _reduce from '../_internals/_reduce.js'
+
+/** @private @type {(keys: ReadonlyArray<PropertyKey>, obj: any) => { [key: PropertyKey]: any }} */
+const pick = (keys, obj) =>
+  // Only the object's own keys, so inherited ones like toString (or __proto__) aren't picked up
+  _reduce((/** @type {PropertyKey} */ k, /** @type {any} */ acc) =>
+    Object.prototype.hasOwnProperty.call(obj, k) ? _assocǃ(acc, k, obj[k]) : acc, {}, keys)
 
 /**
  * @name pick
@@ -6,7 +14,7 @@ import _curry2 from '../_internals/_curry2.js'
  * @since v2.1.0
  * @category Object
  * @sig [k] -> { k: a } -> { k: a }
- * @description Picks only the requested keys from a provided object
+ * @description Picks only the requested keys from a provided object, keys the object doesn't have itself (including inherited ones) are left out
  * @param  {Array} keys The keys we want to pick out of the object
  * @param  {Object} obj The object to pull the data from
  * @return {Object} Returns a new object of only the picked keys provided
@@ -16,6 +24,7 @@ import _curry2 from '../_internals/_curry2.js'
  *
  * pick(['a', 'd'], { a: 1, b: 2, c: 3, d: 4 }) // => { a: 1, d: 4 }
  * pick(['a', 'e', 'f'], { a: 3 }) // => { a: 3 }
+ * pick(['toString'], {}) // => {}
  *
  * // Is also curried
  *
@@ -23,19 +32,7 @@ import _curry2 from '../_internals/_curry2.js'
  *
  * picker({ a: 1, b: 2, c: 3, d: 4 }) // => { a: 1, d: 4 }
  */
-const pick = _curry2(function pick (keys, obj) {
-  const result = {}
-  let idx = 0
-
-  while (idx < keys.length) {
-    if (keys[idx] in obj) {
-      result[keys[idx]] = obj[keys[idx]]
-    }
-
-    idx += 1
-  }
-
-  return result
-})
-
-export default pick
+export default /** @type {{
+  <K extends PropertyKey>(keys: ReadonlyArray<K>): <U>(obj: U) => Pick<U, Extract<keyof U, K>>
+  <U, K extends PropertyKey>(keys: ReadonlyArray<K>, obj: U): Pick<U, Extract<keyof U, K>>
+}} */ (_curry2(pick))

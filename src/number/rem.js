@@ -1,5 +1,8 @@
 import _curry2 from '../_internals/_curry2.js'
 
+/** @private @type {(a: number, b: number) => number} */
+const rem = (a, b) => b % a
+
 /**
  * @name rem
  * @function
@@ -7,8 +10,8 @@ import _curry2 from '../_internals/_curry2.js'
  * @category Number
  * @sig Number -> Number -> Number
  * @description Takes two numbers and gets the remainder from the division
- * @param {Number} a The dividend of the division problem
- * @param {Number} b The divisor which the dividend will be divided by
+ * @param {Number} a The divisor which the dividend will be divided by
+ * @param {Number} b The dividend of the division problem
  * @return {Number} The remainder of the two numbers
  * @example
  * import { rem } from 'kyanite'
@@ -23,6 +26,7 @@ import _curry2 from '../_internals/_curry2.js'
  * r(12) // => 2
  *
  */
-const rem = (a, b) => b % a
-
-export default _curry2(rem)
+export default /** @type {{
+  (a: number): (b: number) => number
+  (a: number, b: number): number
+}} */ (_curry2(rem))
