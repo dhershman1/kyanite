@@ -37,9 +37,11 @@ const take = (i, list) => list.slice(0, Math.max(0, i))
  * into([], [map(x => x * 2), take(2)], [1, 2, 3, 4, 5]) // => [2, 4]
  */
 export default /** @type {{
-  <T = any>(i: number): {
+  (i: number): {
     (xf: Transformer): Transformer
-    (list: ReadonlyArray<T> | string): T[] | string
+    (list: string): string
+    <T = any>(list: ReadonlyArray<T>): T[]
   }
-  <T = any>(i: number, list: ReadonlyArray<T> | string): T[] | string
+  (i: number, list: string): string
+  <T = any>(i: number, list: ReadonlyArray<T>): T[]
 }} */ (_curry2(_dispatchable(_xtake, take)))

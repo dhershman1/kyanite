@@ -2,7 +2,7 @@ import _curry2 from '../_internals/_curry2.js'
 import _reduce from '../_internals/_reduce.js'
 import _reduced from '../_internals/_reduced.js'
 
-/** @private @type {<T>(fn: (a: T) => boolean, x: T[]) => boolean} */
+/** @private @type {<T>(fn: (a: T) => boolean, x: ReadonlyArray<T>) => boolean} */
 const every = (fn, data) =>
   _reduce((val, acc) =>
     fn(val) ? acc : _reduced(false), true, data)
@@ -35,6 +35,6 @@ const every = (fn, data) =>
  * run([-1, 0, 1]) // => false
  */
 export default /** @type {{
-  <T>(fn: (a: T) => boolean): (x: T[]) => boolean
-  <T>(fn: (a: T) => boolean, x: T[]): boolean
+  <T>(fn: (a: T) => boolean): (x: ReadonlyArray<T>) => boolean
+  <T>(fn: (a: T) => boolean, x: ReadonlyArray<T>): boolean
 }} */ (_curry2(every))

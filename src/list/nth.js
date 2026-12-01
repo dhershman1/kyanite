@@ -1,6 +1,6 @@
 import _curry2 from '../_internals/_curry2.js'
 
-/** @private @type {<T = any>(o: number, list: ReadonlyArray<T>) => T | undefined} */
+/** @private @type {<T = any>(o: number, list: ReadonlyArray<T> | string) => T | string | undefined} */
 const nth = (o, list) => {
   const i = o < 0 ? list.length + o : o
 
@@ -24,6 +24,8 @@ const nth = (o, list) => {
  * import { nth } from 'kyanite'
  *
  * nth(3, [1, 2, 3, 4, 5, 6, 7]) // => 4
+ * nth(1, 'abc') // => 'b'
+ * nth(-1, [1, 2, 3]) // => 3
  *
  * // nth is curried
  *
@@ -32,6 +34,10 @@ const nth = (o, list) => {
  * third([1, 2, 3, 4, 5]) // => 3
  */
 export default /** @type {{
-  (o: number): <T = any>(list: ReadonlyArray<T>) => T | undefined
+  (o: number): {
+    (list: string): string | undefined
+    <T = any>(list: ReadonlyArray<T>): T | undefined
+  }
+  (o: number, list: string): string | undefined
   <T = any>(o: number, list: ReadonlyArray<T>): T | undefined
 }} */ (_curry2(nth))

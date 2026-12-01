@@ -2,7 +2,8 @@ import _curry2 from '../_internals/_curry2.js'
 import drop from './drop.js'
 
 /** @private @type {<T = any>(n: number, list: ReadonlyArray<T> | string) => T[] | string} */
-const takeLast = (n, list) => drop(n >= 0 ? list.length - n : 0, list)
+// drop keeps a string a string and an array an array, the cast covers a list that could be either
+const takeLast = (n, list) => drop(n >= 0 ? list.length - n : 0, /** @type {any} */ (list))
 
 /**
  * @name takeLast
@@ -27,6 +28,10 @@ const takeLast = (n, list) => drop(n >= 0 ? list.length - n : 0, list)
  * t([1, 2, 3, 4, 5]) // => [3, 4, 5]
  */
 export default /** @type {{
-  <T = any>(n: number): (list: ReadonlyArray<T> | string) => T[] | string
-  <T = any>(n: number, list: ReadonlyArray<T> | string): T[] | string
+  (n: number): {
+    (list: string): string
+    <T = any>(list: ReadonlyArray<T>): T[]
+  }
+  (n: number, list: string): string
+  <T = any>(n: number, list: ReadonlyArray<T>): T[]
 }} */ (_curry2(takeLast))

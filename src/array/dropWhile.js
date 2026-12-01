@@ -43,7 +43,9 @@ const dropWhile = (fn, arr) => {
 export default /** @type {{
   <T = any>(fn: (a: T) => boolean): {
     (xf: Transformer): Transformer
-    (arr: ReadonlyArray<T> | string): T[] | string
+    (arr: string): string
+    (arr: ReadonlyArray<T>): T[]
   }
-  <T = any>(fn: (a: T) => boolean, arr: ReadonlyArray<T> | string): T[] | string
+  (fn: (a: string) => boolean, arr: string): string
+  <T = any>(fn: (a: T) => boolean, arr: ReadonlyArray<T>): T[]
 }} */ (_curry2(_dispatchable(_xdropWhile, dropWhile)))

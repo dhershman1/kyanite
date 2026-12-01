@@ -1,6 +1,8 @@
 import _curry2 from '../_internals/_curry2.js'
 
-/** @private @type {(a: number, b: number) => boolean} */
+/** @import { Ord } from '../_internals/_types.js' */
+
+/** @private @type {(a: Ord, b: Ord) => boolean} */
 const lt = (a, b) => b < a
 
 /**
@@ -28,6 +30,6 @@ const lt = (a, b) => b < a
  * fn(3) // => false
  */
 export default /** @type {{
-  (a: number): (b: number) => boolean
-  (a: number, b: number): boolean
+  (a: Ord): (b: Ord) => boolean
+  (a: Ord, b: Ord): boolean
 }} */ (_curry2(lt))

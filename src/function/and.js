@@ -1,6 +1,6 @@
 import _curry2 from '../_internals/_curry2.js'
 
-/** @private @type {<T extends { and?: ((...a: any[]) => any); } | number | boolean | string | null>(fn1: T, val2: any) => boolean} */
+/** @private @type {<A, B>(a: A, b: B) => A | B} */
 const and = (a, b) => a && b
 
 /**
@@ -23,6 +23,6 @@ const and = (a, b) => a && b
  * and(false, false) // => false
  */
 export default /** @type {{
-  <T extends { and?: ((...a: any[]) => any); } | number | boolean | string | null>(fn1: T): (val2: any) => boolean
-  <T extends { and?: ((...a: any[]) => any); } | number | boolean | string | null>(fn1: T, val2: any): boolean
+  <A>(a: A): <B>(b: B) => A | B
+  <A, B>(a: A, b: B): A | B
 }} */ (_curry2(and))

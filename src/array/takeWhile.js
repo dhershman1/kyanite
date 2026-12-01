@@ -42,7 +42,9 @@ const takeWhile = (fn, arr) => {
 export default /** @type {{
   <T = any>(fn: (x: T) => boolean): {
     (xf: Transformer): Transformer
-    (list: ReadonlyArray<T> | string): T[] | string
+    (list: string): string
+    (list: ReadonlyArray<T>): T[]
   }
-  <T = any>(fn: (x: T) => boolean, list: ReadonlyArray<T> | string): T[] | string
+  (fn: (x: string) => boolean, list: string): string
+  <T = any>(fn: (x: T) => boolean, list: ReadonlyArray<T>): T[]
 }} */ (_curry2(_dispatchable(_xtakeWhile, takeWhile)))

@@ -33,9 +33,9 @@ import _reduce from '../_internals/_reduce.js'
  */
 export default /** @type {{
   <T = any, TResult = any>(fn: (a: T, acc: TResult) => TResult | Reduced<TResult>): {
-    (acc: TResult): (list: ReadonlyArray<T>) => TResult
-    (acc: TResult, list: ReadonlyArray<T>): TResult
+    (acc: TResult): (list: Iterable<T>) => TResult
+    (acc: TResult, list: Iterable<T>): TResult
   }
-  <T = any, TResult = any>(fn: (a: T, acc: TResult) => TResult | Reduced<TResult>, acc: TResult): (list: ReadonlyArray<T>) => TResult
-  <T = any, TResult = any>(fn: (a: T, acc: TResult) => TResult | Reduced<TResult>, acc: TResult, list: ReadonlyArray<T>): TResult
+  <T = any, TResult = any>(fn: (a: T, acc: TResult) => TResult | Reduced<TResult>, acc: TResult): (list: Iterable<T>) => TResult
+  <T = any, TResult = any>(fn: (a: T, acc: TResult) => TResult | Reduced<TResult>, acc: TResult, list: Iterable<T>): TResult
 }} */ (_curry3(_reduce))

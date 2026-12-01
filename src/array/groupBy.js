@@ -3,7 +3,7 @@ import _appendǃ from '../_internals/_appendǃ.js'
 import _assocǃ from '../_internals/_assocǃ.js'
 import _reduce from '../_internals/_reduce.js'
 
-/** @private @type {<T>(fn: (a: T) => string, list: ReadonlyArray<T>) => { [index: string]: T[] }} */
+/** @private @type {<T>(fn: (a: T) => string | number, list: ReadonlyArray<T>) => { [index: string]: T[] }} */
 const groupBy = (fn, list) =>
   _reduce((v, acc) => {
     const k = fn(v)
@@ -17,7 +17,7 @@ const groupBy = (fn, list) =>
  * @function
  * @since v0.2.1
  * @category Array
- * @sig (a -> String) -> [a] -> { String: [a] }
+ * @sig (a -> String|Number) -> [a] -> { String: [a] }
  * @description Groups values of an array based on the function passed in
  * @param {Function} fn The function to run our values through
  * @param {Array} list The array to go through
@@ -35,6 +35,6 @@ const groupBy = (fn, list) =>
  * g([4.2, 6.1, 6.4]) // => { '4': [4.2], '6': [6.1, 6.4] }
 */
 export default /** @type {{
-  <T>(fn: (a: T) => string): (list: ReadonlyArray<T>) => { [index: string]: T[] }
-  <T>(fn: (a: T) => string, list: ReadonlyArray<T>): { [index: string]: T[] }
+  <T>(fn: (a: T) => string | number): (list: ReadonlyArray<T>) => { [index: string]: T[] }
+  <T>(fn: (a: T) => string | number, list: ReadonlyArray<T>): { [index: string]: T[] }
 }} */ (_curry2(groupBy))

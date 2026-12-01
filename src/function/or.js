@@ -1,6 +1,6 @@
 import _curry2 from '../_internals/_curry2.js'
 
-/** @private @type {(a: any, b: any) => any} */
+/** @private @type {<A, B>(a: A, b: B) => A | B} */
 const or = (a, b) => a || b
 
 /**
@@ -23,6 +23,6 @@ const or = (a, b) => a || b
  * or(false, false) // => false
  */
 export default /** @type {{
-  (a: any): (b: any) => any
-  (a: any, b: any): any
+  <A>(a: A): <B>(b: B) => A | B
+  <A, B>(a: A, b: B): A | B
 }} */ (_curry2(or))

@@ -35,7 +35,14 @@ const memoizeWith = (keyFn, fn) => {
  *
  * // The second call gets its result from the cache, add isn't called again
  * memoizedAdd(1, 2) // => 3
+ *
+ * // It's also curried
+ * const memoByArgs = memoizeWith((a, b) => `${a}-${b}`)
+ * const memoizedMultiply = memoByArgs((a, b) => a * b)
+ *
+ * memoizedMultiply(2, 3) // => 6
  */
 export default /** @type {{
-  <T extends (...args: readonly any[]) => any>(keyFn: (...v: Parameters<T>) => string, fn: T ): T
+  <A extends any[]>(keyFn: (...v: A) => string): <R>(fn: (...args: A) => R) => (...args: A) => R
+  <T extends (...args: readonly any[]) => any>(keyFn: (...v: Parameters<T>) => string, fn: T): T
 }} */ (_curry2(memoizeWith))

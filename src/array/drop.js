@@ -37,9 +37,11 @@ const drop = (i, list) => list.slice(Math.max(0, i), Infinity)
  * into([], [drop(2), map(x => x * 10)], [1, 2, 3, 4]) // => [30, 40]
  */
 export default /** @type {{
-  <T = any>(n: number): {
+  (n: number): {
     (xf: Transformer): Transformer
-    (list: ReadonlyArray<T> | string): T[] | string
+    (list: string): string
+    <T = any>(list: ReadonlyArray<T>): T[]
   }
-  <T = any>(n: number, list: ReadonlyArray<T> | string): T[] | string
+  (n: number, list: string): string
+  <T = any>(n: number, list: ReadonlyArray<T>): T[]
 }} */ (_curry2(_dispatchable(_xdrop, drop)))

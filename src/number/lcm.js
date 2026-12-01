@@ -30,5 +30,6 @@ const lcm = (a, b) =>
  * a(4) // => 180
  */
 export default /** @type {{
+  (a: number): (b: number) => number
   (a: number, b: number): number
 }} */ (_curry2(lcm))

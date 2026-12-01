@@ -40,6 +40,6 @@ const pick = _curry2(function pick (keys, obj) {
  * picker({ a: 1, b: 2, c: 3, d: 4 }) // => { a: 1, d: 4 }
  */
 export default /** @type {{
-  <U = any>(keys: ReadonlyArray<string>): (obj: U) => U
-  <U = any>(keys: ReadonlyArray<string>, obj: U): U
+  <K extends PropertyKey>(keys: ReadonlyArray<K>): <U>(obj: U) => Pick<U, Extract<keyof U, K>>
+  <U, K extends PropertyKey>(keys: ReadonlyArray<K>, obj: U): Pick<U, Extract<keyof U, K>>
 }} */ (pick)

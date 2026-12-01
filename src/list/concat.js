@@ -26,8 +26,11 @@ const concat = (val, list) =>
  * concat('bar', 'foo') // => 'foobar'
  */
 export default /** @type {{
-  <T>(val: T): (list: ReadonlyArray<T>) => T[]
-  (val: string): (list: string) => string
-  <T>(val: T, list: ReadonlyArray<T>): T[]
+  (val: string): {
+    (list: string): string
+    <T>(list: ReadonlyArray<T>): Array<T | string>
+  }
+  <T>(val: T | ReadonlyArray<T>): (list: ReadonlyArray<T>) => T[]
   (val: string, list: string): string
+  <T>(val: T | ReadonlyArray<T>, list: ReadonlyArray<T>): T[]
 }} */ (_curry2(concat))
