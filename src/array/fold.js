@@ -11,6 +11,7 @@ const fold = (fn, arr) => arr.reduce(flip(fn))
  * @category Array
  * @sig (a -> acc -> b) -> [a] -> b
  * @description Takes an array and folds it using a function, basically a reduce without the need to send an initial accumulator value
+ * The first value of the array is used as the starting accumulator, so like `Array.prototype.reduce` an empty array throws a TypeError
  * @param  {Function} fn The function used/called during the fold
  * @param  {Array} arr The array we want to fold/reduce down
  * @return {Any} A value based on the results of the function
@@ -27,6 +28,9 @@ const fold = (fn, arr) => arr.reduce(flip(fn))
  *
  * fn([5, 4, 19, 20, 32, 1]) // => 1
  * fn(['z', 'x', 'd', 'p']) // => 'd'
+ *
+ * // There's nothing to start from in an empty array
+ * fold((a, acc) => a + acc, []) // => TypeError
  */
 export default /** @type {{
   <T = any>(fn: (a: T, acc: T) => T): (arr: ReadonlyArray<T>) => T

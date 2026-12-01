@@ -15,3 +15,7 @@ test('fold -- Is curried', () => {
   assert.deepEqual(fn([5, 4, 19, 20, 32, 1]), 1)
   assert.deepEqual(fn(['z', 'x', 'd', 'p']), 'd')
 })
+
+test('fold -- Throws on an empty list, there is nothing to start from', () => {
+  assert.throws(() => fold((a, acc) => a + acc, []), TypeError)
+})
