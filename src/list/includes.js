@@ -1,8 +1,9 @@
 import _curry2 from '../_internals/_curry2.js'
 
 /** @private @type {(value: any, list: ReadonlyArray<any> | string) => boolean} */
+// Array.prototype.includes compares with SameValueZero, so NaN is found
 const includes = (value, list) =>
-  list.indexOf(value) !== -1
+  list.includes(value)
 
 /**
  * @name includes
@@ -14,6 +15,7 @@ const includes = (value, list) =>
  * String -> String -> Boolean
  * @description
  * Checks to see if the provided list contains at least 1 of the provided value within it
+ * Arrays compare each item with SameValueZero (like `Array.prototype.includes`), so `NaN` is found and objects only match if they're the same object, strings look for a substring
  * @param {Any} value The value we want to search the list for
  * @param {Array|String} list The list of items or characters we want to search through
  * @return {Boolean} A Boolean based on if the value is found or not
@@ -22,6 +24,7 @@ const includes = (value, list) =>
  *
  * includes(3, [1, 2, 3]) // => true
  * includes('yan', 'kyanite') // => true
+ * includes(NaN, [1, NaN]) // => true
  *
  * // It is also curried
  *

@@ -19,3 +19,9 @@ test('includes -- Basic curry functionality', () => {
 test('includes -- Returns false for invalid type comparisons', () => {
   assert.ok(!includes('1', [1]))
 })
+
+test('includes -- Finds NaN, comparing with SameValueZero like Array.prototype.includes', () => {
+  assert.ok(includes(NaN, [1, NaN]))
+  assert.ok(includes(0, [-0]))
+  assert.equal(includes({}, [{}]), false, 'Objects only match if they are the same object')
+})
