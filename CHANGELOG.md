@@ -55,6 +55,7 @@
   - `omitBy` returns `Partial<T>`. Before, it returned `Omit<T, E>` with an `E` nothing could infer, which came out as `{}`
   - `applyN` types the list as the function's arguments, `applyN(fn: (...args: A) => R, args: A): R`
   - `has` accepts any key, since it checks array values and `Map`/`Set` entries as well as object keys
+  - `max` and `min` accept any iterable, like `Set`, which they already handled at runtime
 - Overloads are now listed fewest arguments first. When a function is passed as a callback TypeScript reads its last overload, so curried functions like `add` and `ascend` now work in `reduce(add, 0, list)` or `on(ascend, fn)` instead of being read as their partial form
 - Fixed bugs that change what some functions return
   - `uniq`, `uniqBy`, `intersection`, and `difference` now compare values with `SameValueZero` (the same as `Set`) instead of turning them into object keys
@@ -67,6 +68,8 @@
   - `path` returns `null` when the value at the end of the path is `null`, instead of `undefined`
   - `dropWhile` on a string returns `''` when every character matches, instead of `[]`
   - `adjust` with an out of bounds index, and `takeWhile` when every value passes, return a copy of the list instead of the list itself
+  - `take` with a negative number returns an empty list, the same as it does as a transducer. Before, it dropped values from the end like `slice`, so `take(-1, [1, 2, 3])` gave `[1, 2]`
+  - `remove` with a negative index counts back from the end, like `adjust` and `update`, and an out of bounds index returns a copy of the list. Before, `remove(-1, [1, 2, 3])` gave `[1, 2, 1, 2, 3]`
 
 ### New
 
