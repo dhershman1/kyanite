@@ -81,6 +81,12 @@
   - `take` with a negative number returns an empty list, the same as it does as a transducer. Before, it dropped values from the end like `slice`, so `take(-1, [1, 2, 3])` gave `[1, 2]`
   - `remove` with a negative index counts back from the end, like `adjust` and `update`, and an out of bounds index returns a copy of the list. Before, `remove(-1, [1, 2, 3])` gave `[1, 2, 1, 2, 3]`
   - `factors` of a negative number returns its positive factors, like its docs have always shown; Before, `factors(-36)` gave `[]`
+  - `maxBy` and `minBy` return `undefined` for an empty list, like `max` and `min`, instead of throwing a TypeError. They also work with any iterable (like a `Set`), call your function once per value instead of twice per comparison, and are typed as returning `T | undefined`
+  - `chunk` throws a RangeError when its size isn't a positive whole number. Before, sizes like `1.5` or `-1` silently lost values (`chunk(1.5, [1, 2, 3, 4])` gave `[[1], [4]]`), and `0` gave a list of empty lists
+  - `multiples` includes every multiple up to and including the limit. Before, it stopped after `limit` values, so `multiples(5, 1)` left out `5` and `multiples(2, 0.5)` gave `[0, 0.5]`. `multiples(0, n)` is now `[0]`
+    - A number that's 0 or less (or `NaN`), or a limit that isn't finite, returns `[]`
+  - `includes` compares array items with SameValueZero (like `Array.prototype.includes`), so `includes(NaN, [NaN])` is `true`
+  - `pick` only picks the object's own keys, like `omit` and `pickBy`. Before, it also picked inherited ones, so `pick(['toString'], {})` gave `{ toString: [Function] }`, and a `__proto__` key replaced the result's prototype instead of being kept as a key
 
 ### New
 
@@ -162,6 +168,7 @@
   - `reject` said it rejects the values that fail the predicate, it rejects the ones that pass
   - `update` said it adds an item, it replaces one. `insert` said its index was where to remove from
   - `take` and `takeLast` called their count an index, `map` said it could return an object, `difference` said it returns values missing from every list (it's the values in only one), and `has`, `complement`, `propSatisfies`, and `pathSatisfies` listed the wrong return type
+  - `fold` now says it throws a TypeError on an empty list, like `Array.prototype.reduce`
   - `rem` had its parameter descriptions swapped, `within` described an inclusive check, and `mod` and `multiples` described their result the wrong way around
   - Corrected the signatures of `compose`, `uniq`, `difference`, `insert`, `update`, `partition`, `sortWith`, `join`, `branch`, `has`, and `last`, and added the missing ones for `min`, `minBy`, and `complement`
   - `isEmpty` claimed `NaN`, `true`, and `false` return `true`, this throws a TypeError now
