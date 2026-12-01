@@ -108,6 +108,8 @@
   - Each function's implementation is typed with its full signature too, and the source is checked with TypeScript's `strict` mode. This is what caught most of the corrected types above
   - `npm run build` now runs `tsc` first to check the source and generate declarations, then bundles them with `rollup-plugin-dts`
   - A small jsdoc plugin (`scripts/jsdoc-strip-types.cjs`) hides the TypeScript only comments from jsdoc, which can't parse them. jsdoc only needs each file's `@name` block
+- Every docs example is now run as a test (`tests/examples.js`, part of `npm test` and run in CI). Each `// =>` result in an `@example` block is checked against what the function really gives back, so the docs can't drift from the code
+  - It isn't counted toward coverage, `npm run test:cov` still only runs the unit tests
 - Added type tests (`npm run test:types`, run in CI) that check every way of calling the functions curried over 3 or 4 arguments, using their documented examples, along with every corrected type
   - Known limitation: a literal passed in a partial call becomes the type for the rest of it, so `eqBy(Math.abs, 5)(-5)` is a type error. Widen it with `5 as number`
 - `xor` and `round` were rewritten to pass type checking, they behave exactly the same
