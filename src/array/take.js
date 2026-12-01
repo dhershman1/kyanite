@@ -4,7 +4,7 @@ import _xtake from '../_internals/_xtake.js'
 /** @import { Transformer } from '../_internals/_types.js' */
 
 /** @private @type {<T = any>(i: number, list: ReadonlyArray<T> | string) => T[] | string} */
-const take = (i, list) => list.slice(0, i)
+const take = (i, list) => list.slice(0, Math.max(0, i))
 
 /**
  * @name take
@@ -13,16 +13,17 @@ const take = (i, list) => list.slice(0, i)
  * @category Array
  * @sig Number -> Array -> Array
  * @description Takes the values from an array up until the point specified, then brings those values back
- * @param {Number} i The index we want our take to start at
- * @param {Array} list The array we are taking from
- * @return {Array} A new array of the values taken
  *
  * When it's used with `transduce` or `into`, `take(i)` passes along the first `i` values then stops, nothing after them is looked at
+ * @param {Number} i How many values to take, 0 or less takes nothing
+ * @param {Array} list The array we are taking from
+ * @return {Array} A new array of the values taken
  *
  * @example
  * import { into, map, take } from 'kyanite'
  *
  * take(3, [1, 2, 3, 4, 5]) // => [1, 2, 3]
+ * take(-1, [1, 2, 3, 4, 5]) // => []
  *
  * // It's also curried
  *

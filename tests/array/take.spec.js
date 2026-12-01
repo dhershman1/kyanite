@@ -9,6 +9,12 @@ test('take -- Handles taking values from an array', () => {
   assert.deepEqual(results, [1, 2, 3])
 })
 
+test('take -- Asking for 0 or less takes nothing, the same as the transducer', () => {
+  assert.deepEqual(take(0, [1, 2, 3]), [])
+  assert.deepEqual(take(-1, [1, 2, 3]), [])
+  assert.equal(take(-1, 'abc'), '')
+})
+
 test('take -- Handles empty arrays passed in', () => {
   const results = take(3, [])
 
