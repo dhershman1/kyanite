@@ -1,7 +1,7 @@
 // Type tests for public types that were corrected to match what the functions return at runtime
 import {
   adjust, and, any, applyN, chunk, concat, difference, drop, dropLast, dropWhile, every, findIndex, fold,
-  groupBy, gt, gte, has, isNil, keys, lcm, lt, lte, match, max, memoizeWith, min, multiples, nth, omitBy,
+  groupBy, gt, gte, has, isNil, keys, lcm, lt, lte, match, max, maxBy, memoizeWith, min, minBy, multiples, nth, omitBy,
   or, path, pick, pickBy, pluck, plan, prop, reduce, take, takeLast, takeWhile, unless, when, whole, zip
 } from '../../src/index.js'
 import { expectType } from './helpers.js'
@@ -153,3 +153,7 @@ expectType<{ a: number }>()(pick(['a', 'z'])({ a: 1, b: 2 }))
 expectType<number | string>()(and(0, 'x'))
 expectType<boolean>()(and(true, false))
 expectType<number | string>()(or(0)('x'))
+
+// maxBy and minBy take any iterable, and give back undefined for an empty one
+expectType<{ v: number } | undefined>()(maxBy((x: { v: number }) => x.v, new Set([{ v: 1 }])))
+expectType<number | undefined>()(minBy((x: number) => x)([1, 2]))
