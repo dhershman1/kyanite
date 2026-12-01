@@ -56,6 +56,16 @@
   - `applyN` types the list as the function's arguments, `applyN(fn: (...args: A) => R, args: A): R`
   - `has` accepts any key, since it checks array values and `Map`/`Set` entries as well as object keys
   - `max` and `min` accept any iterable, like `Set`, which they already handled at runtime
+  - `reduce` accepts any iterable
+  - `take`, `drop`, `takeWhile`, `dropWhile`, `takeLast`, and `dropLast` return a `string` for a string and an array for an array, instead of `T[] | string` for both
+  - `concat` accepts an array value, which it joins in: `concat([4, 5], [1, 2, 3])` is `number[]`. `concat('bar')` can now be called with a string
+  - `gt`, `gte`, `lt`, and `lte` accept any `Ord` (numbers, strings, booleans, and dates)
+  - `groupBy`'s function can return a number, like `countBy`'s
+  - `pick` returns only the picked keys, `Pick<U, K>`, instead of the whole object type
+  - `and` and `or` return the type of one of their values, since they give back a value and not always a boolean. `and` no longer limits what its first value can be
+  - `nth` accepts strings, returning `string | undefined`
+  - `every` accepts readonly lists
+  - `lcm` and `memoizeWith` can be called curried, which they already supported at runtime
 - Overloads are now listed fewest arguments first. When a function is passed as a callback TypeScript reads its last overload, so curried functions like `add` and `ascend` now work in `reduce(add, 0, list)` or `on(ascend, fn)` instead of being read as their partial form
 - Fixed bugs that change what some functions return
   - `uniq`, `uniqBy`, `intersection`, and `difference` now compare values with `SameValueZero` (the same as `Set`) instead of turning them into object keys
