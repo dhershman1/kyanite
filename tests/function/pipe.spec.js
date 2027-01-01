@@ -67,3 +67,7 @@ test('pipe -- Supports short circuiting', () => {
   assert.deepEqual(results, ['a1', 'b1', 'c1', 'd'])
   assert.deepEqual(counts, { a: 1, b: 1, c: 1 })
 })
+
+test('pipe -- Hands back the value when there are no functions', () => {
+  assert.equal(pipe([], 1), 1)
+})

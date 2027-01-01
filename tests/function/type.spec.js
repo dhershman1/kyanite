@@ -23,3 +23,13 @@ test('type -- Handles new keyword for data types', () => {
   assert.equal(type(new Array(3)), 'Array')
   assert.equal(type(new Object({})), 'Object')
 })
+
+test('type -- Tells apart the types typeof mixes up', () => {
+  assert.equal(type(null), 'Null')
+  assert.equal(type([]), 'Array')
+  assert.equal(type(undefined), 'Undefined')
+  assert.equal(type(NaN), 'Number')
+  assert.equal(type(new Map()), 'Map')
+  assert.equal(type(/a/), 'RegExp')
+  assert.equal(type(async () => {}), 'AsyncFunction')
+})

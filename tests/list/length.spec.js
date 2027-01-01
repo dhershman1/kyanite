@@ -9,3 +9,8 @@ test('length -- Returns the length', () => {
 test('length -- Returns zero for empty arrays', () => {
   assert.equal(length([]), 0)
 })
+
+test('length -- Works with strings', () => {
+  assert.equal(length('abc'), 3)
+  assert.equal(length(''), 0)
+})

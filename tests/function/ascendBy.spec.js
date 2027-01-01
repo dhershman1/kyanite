@@ -35,3 +35,7 @@ test('ascendBy -- Is curried', () => {
     { name: 'carl' }
   ])
 })
+
+test('ascendBy -- Ties give back 0', () => {
+  assert.equal(ascendBy(x => x.v, { v: 1 }, { v: 1 }), 0)
+})

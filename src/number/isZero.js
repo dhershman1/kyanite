@@ -1,6 +1,6 @@
-import eq from '../function/eq.js'
-
-const isZero = eq(0)
+/** @private @type {(n: any) => boolean} */
+// === treats 0 and -0 as the same number, eq doesn't
+const isZero = n => n === 0
 
 /**
  * @name isZero
@@ -17,6 +17,7 @@ const isZero = eq(0)
  * isZero(1) // => false
  * isZero('0') // => false
  * isZero(0) // => true
+ * isZero(-0) // => true
  */
 export default /** @type {{
   (n: number): boolean

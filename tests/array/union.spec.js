@@ -19,3 +19,9 @@ test('union -- Is curried', () => {
 
   assert.deepEqual(un([4, 5, 6, 7]), [1, 2, 3, 4, 5, 6, 7])
 })
+
+test('union -- Handles empty lists, and dupes inside of one list', () => {
+  assert.deepEqual(union([], []), [])
+  assert.deepEqual(union([1, 1], []), [1])
+  assert.deepEqual(union([NaN], [NaN]), [NaN])
+})

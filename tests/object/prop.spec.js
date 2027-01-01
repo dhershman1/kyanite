@@ -23,3 +23,9 @@ test('prop -- Returns undefined for empty value', () => {
 test('prop -- Returns null when object does not exist', () => {
   assert.equal(prop('x', null), undefined)
 })
+
+test('prop -- Only null and undefined count as a missing object', () => {
+  assert.equal(prop('x', undefined), undefined)
+  assert.equal(prop('length', ''), 0)
+  assert.equal(prop('constructor', 0), Number)
+})

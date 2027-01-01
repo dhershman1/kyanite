@@ -14,3 +14,9 @@ test('replace -- Is curried', () => {
   assert.equal(fn2('foofoo'), 'barfoo')
   assert.equal(fn('baz', 'foofoo'), 'bazfoo')
 })
+
+test('replace -- Only replaces the first match unless the regex is global', () => {
+  assert.equal(replace('a', 'b', 'aaa'), 'baa')
+  assert.equal(replace(/a/g, 'b', 'aaa'), 'bbb')
+  assert.equal(replace('z', 'b', 'aaa'), 'aaa')
+})

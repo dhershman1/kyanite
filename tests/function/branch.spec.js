@@ -42,3 +42,10 @@ test('branch -- break down curried', () => {
   assert.deepEqual(fn2(0), 1)
   assert.deepEqual(fn2(10), 9)
 })
+
+test('branch -- Only runs the side it picks', () => {
+  const fail = () => { throw new Error('ran') }
+
+  assert.equal(branch(x => x > 1, x => x, fail, 2), 2)
+  assert.equal(branch(x => x > 1, fail, x => x, 1), 1)
+})

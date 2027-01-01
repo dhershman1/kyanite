@@ -1,14 +1,86 @@
 # Changelog
 
-## v4.1.1
+## v5.0.0
+
+### Breaking Changes
+
+- `isPrime` now gives back `false` for anything that isn't a whole number
+  - This includes numbers in a string, like `'7'`, you'll need to convert them to a `Number` first
+- `sortBy` runs your function once per value instead of on every comparison
+  - It also runs for a list with only one value, before it was skipped since there was nothing to compare
+- `max` and `min` give back `NaN` when the list has one in it, like `Math.max` and `Math.min`
+  - `maxBy` and `minBy` give back the first value your function returns `NaN` for
+- `clamp` gives back `NaN` for `NaN` instead of the maximum
+- `gcd` is never negative, `gcd(4, -6)` is now `2` instead of `-2`
+- `omit` matches number keys like `pick` does, `omit([1], { 1: 'a', 2: 'b' })` is now `{ 2: 'b' }`
+- `insert` counts back from the end with a negative index, like `adjust`, `update`, and `remove`. `insert(-1, 'x', [1, 2, 3])` is now `[1, 2, 'x', 3]` instead of adding to the end
+- `prop` only gives back `undefined` for a `null` or `undefined` object, other falsy values are looked through like `path` does. `prop('length', '')` is now `0`
+  - `propOr`, `propEq`, and `pluck` are built on it so they do the same
+- `props` and `propSatisfies` treat a `null` or `undefined` object like `prop` does, instead of throwing
+- `pick`, `plan`, `over`, `any`, `whole`, and `withDefaults` treat a `null` or `undefined` object as an empty one and return it instead of throwing
+  - `pick` and `plan` give back `{}`, `withDefaults` gives back the defaults, and the others hand your functions `undefined`
+- `max` and `min` keep the first value on a tie like `maxBy` and `minBy` do instead of keeping the last like they did
+  - You'll only notice this with objects, like two dates for the same time
+- `composeP` works with functions that aren't async, like `pipeP`
+  - If the first function throws you get a rejected promise now, instead of an error right away
+  - If the data is a promise it's waited for first, so your function is given its value instead of the promise
+
+### Deprecated
+
+- `sift` is deprecated and will be removed in `v6.0.0`, use `pickBy` instead. It takes the same arguments: `sift(fn, obj)` becomes `pickBy(fn, obj)`
+  - `pickBy` also gives your function the key as a 2nd argument, so watch out for functions that do something with one
 
 ### New
 
+- Kyanites fully tree shakable now, in the sense of only bringing in map, doesn't bring in all of the package because everything support partial execution
+  - `import { add } from 'kyanite'` went from about 9.5 KB to 160 bytes minified with esbuild, and from 1.3 KB to 160 bytes with Rollup
 - Added a small script to serve up the docs site on `localhost`
+
+### Improved
+
+- `factors` only looks up to the square root, so large numbers are hundreds of times faster
+- `sortBy` is a lot faster when the function does real work, like parsing a date (about 10 times for 1,000 values)
+- `height`, and `count` and `isEmpty` with objects, no longer read every value just to count the keys
+- `filter`, `reject`, `partition`, `groupBy`, `countBy`, `chunk`, `path`, `propEq`, `notEq`, `mod`, `tail`, `isPrime`, `max`, `min`, `sum`, and `omit` with a lot of keys are faster as well
+
+How much less time each one takes compared to `v4.1.0`:
+
+| Function | Time saved | Before | After | Faster |
+| --- | --- | ---: | ---: | ---: |
+| `factors(1000000)` | `████████████████████` >99% | 2.2 ms | 4.4 µs | 495x |
+| `height`, 20 keys | `███████████████████░` 95% | 711 ns | 35 ns | 20x |
+| `isEmpty`, object with 20 keys | `██████████████████░░` 92% | 731 ns | 55 ns | 13x |
+| `sortBy` a parsed date, 1,000 items | `██████████████████░░` 89% | 4.0 ms | 424 µs | 9.5x |
+| `filter` with `propEq`, 1,000 items | `█████████████████░░░` 83% | 88 µs | 15 µs | 6.0x |
+| `max`, 1,000 items | `████████████████░░░░` 81% | 21 µs | 4.0 µs | 5.4x |
+| `omit` 300 of 600 keys | `████████████████░░░░` 78% | 320 µs | 72 µs | 4.5x |
+| `tail`, 1,000 items | `███████████████░░░░░` 76% | 5.9 µs | 1.4 µs | 4.2x |
+| `path`, 4 levels deep | `█████████████░░░░░░░` 66% | 116 ns | 40 ns | 2.9x |
+| `sum`, 1,000 items | `████████████░░░░░░░░` 59% | 29 µs | 12 µs | 2.4x |
+| `chunk`, 1,000 items | `███████████░░░░░░░░░` 54% | 6.3 µs | 2.9 µs | 2.2x |
+| `isPrime(1000000007)` | `██████████░░░░░░░░░░` 50% | 87 µs | 43 µs | 2.0x |
+| `countBy`, 1,000 items | `████████░░░░░░░░░░░░` 42% | 67 µs | 39 µs | 1.7x |
+| `filter`, 1,000 items | `████████░░░░░░░░░░░░` 39% | 29 µs | 18 µs | 1.6x |
+| `partition`, 1,000 items | `████████░░░░░░░░░░░░` 38% | 45 µs | 28 µs | 1.6x |
+| `groupBy`, 1,000 items | `███████░░░░░░░░░░░░░` 35% | 77 µs | 50 µs | 1.5x |
+| `sortBy` a property, 1,000 items | `████░░░░░░░░░░░░░░░░` 18% | 301 µs | 246 µs | 1.2x |
+
+Measured on Node 24, your numbers will depend on your machine and data. Really small inputs can be slightly slower, like `factors(36)` or using `sortBy` on a few items, but only by a fraction of a microsecond
+
+### Fixed
+
+- `factors(Infinity)` gives back an empty array instead of never finishing
+- `round` works with really small and really large numbers like `1e-7` and `1e21`, and with a negative precision like `round(-2, 1234)`
+  - They all came back with `NaN` before
+- `lcm(0, 0)` gives back `0` instead of `NaN`
+- `isEven` gives back `true` for negative even numbers like `-2`, and for `-0`
+- `isZero(-0)` gives back `true`
 
 ### Chore
 
+- New logo! A K made out of four kyanite crystals, it makes a good favicon too!
 - Bump [pinet](https://github.com/dhershman1/pinet) to v2.2.1
+- Renamed the internal mutating helpers to `_mutAppend` and `_mutAssoc`, so they can be typed on a normal keyboard
 
 ## v4.1.0
 

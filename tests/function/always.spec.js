@@ -30,3 +30,8 @@ test('always -- Pipe handling', () => {
 
   assert.equal(results, 1)
 })
+
+test('always -- Keeps falsy and missing values', () => {
+  assert.equal(always(0, 1), 0)
+  assert.equal(always(undefined, 1), undefined)
+})

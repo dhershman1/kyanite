@@ -13,3 +13,9 @@ test('pathSatisfies -- is curried', () => {
   assert.deepEqual(safetyPath({ x: { y: 2 } }), true)
   assert.deepEqual(safetyPath({ a: { y: 2 } }), false)
 })
+
+test('pathSatisfies -- Gives the predicate undefined when the path is missing', () => {
+  assert.equal(pathSatisfies(x => x === undefined, ['a', 'b'], {}), true)
+  assert.equal(pathSatisfies(x => x === undefined, ['a', 'b'], null), true)
+  assert.equal(pathSatisfies(x => x > 0, ['a', 'b'], { a: { b: 0 } }), false)
+})

@@ -15,3 +15,10 @@ test('when -- Handles simple types', () => {
 test('when -- Handles array complex types', () => {
   assert.deepEqual(when(x => x.length === 3, x => x.concat(4), [1, 2, 3]), [1, 2, 3, 4])
 })
+
+test('when -- Hands back the same value when the predicate fails', () => {
+  const value = { a: 1 }
+
+  assert.equal(when(() => false, () => null, value), value)
+  assert.equal(when(() => true, x => x.a, value), 1)
+})

@@ -24,3 +24,11 @@ test('some -- Run against objects', () => {
   assert.ok(some(runner, [{ val: 'thing' }, { val: 'test' }]))
   assert.ok(!some(runner, [{ val: 'thing' }, { val: 100 }]))
 })
+
+test('some -- Fails for an empty list, and stops at the first pass', () => {
+  let calls = 0
+
+  assert.equal(some(() => true, []), false)
+  assert.equal(some(x => { calls++; return x > 1 }, [1, 2, 3]), true)
+  assert.equal(calls, 2)
+})

@@ -22,3 +22,11 @@ test('between -- Is curried teir 2', () => {
   assert.ok(b(9))
   assert.ok(!b(11))
 })
+
+test('between -- Includes both ends', () => {
+  assert.equal(between(1, 3, 1), true)
+  assert.equal(between(1, 3, 3), true)
+  assert.equal(between(1, 3, 0), false)
+  assert.equal(between(1, 3, 4), false)
+  assert.equal(between(1, 3, NaN), false)
+})

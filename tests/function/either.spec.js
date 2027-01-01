@@ -18,3 +18,13 @@ test('either -- Is curried', () => {
   assert.ok(fn(11))
   assert.ok(!fn(12))
 })
+
+test('either -- Only runs the second function when the first one fails', () => {
+  let calls = 0
+  const count = () => { calls++; return true }
+
+  assert.equal(either(() => true, count, 1), true)
+  assert.equal(calls, 0)
+  assert.equal(either(() => false, count, 1), true)
+  assert.equal(either(() => false, () => false, 1), false)
+})

@@ -13,3 +13,11 @@ test('every -- Test Curried functionality', () => {
   assert.ok(run([1, 2, 3]))
   assert.ok(!run([4, 5, 6]))
 })
+
+test('every -- Passes for an empty list, and stops at the first failure', () => {
+  let calls = 0
+
+  assert.equal(every(() => false, []), true)
+  assert.equal(every(x => { calls++; return x < 2 }, [1, 2, 3]), false)
+  assert.equal(calls, 2)
+})

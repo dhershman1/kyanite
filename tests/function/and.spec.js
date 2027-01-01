@@ -20,3 +20,8 @@ test('and -- Is curried', () => {
   assert.deepEqual(a(true), true)
   assert.deepEqual(a(false), false)
 })
+
+test('and -- Gives back one of the values, and stops at a falsy one', () => {
+  assert.equal(and(0, 'x'), 0)
+  assert.equal(and(1, 'x'), 'x')
+})

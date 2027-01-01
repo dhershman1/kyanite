@@ -20,3 +20,10 @@ test('propOr -- Is curried', () => {
   assert.deepEqual(gn({ foo: 1 }), 1)
   assert.deepEqual(gn({ baz: 1 }), 'N/A')
 })
+
+test('propOr -- Keeps falsy values that are not null or undefined', () => {
+  assert.equal(propOr(1, 'a', { a: 0 }), 0)
+  assert.equal(propOr(1, 'a', { a: '' }), '')
+  assert.equal(propOr(1, 'a', { a: false }), false)
+  assert.equal(propOr(1, 'length', ''), 0)
+})

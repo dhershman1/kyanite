@@ -33,3 +33,9 @@ test('dropWhile -- As a transducer, starts dropping fresh on every run', () => {
   assert.deepEqual(dropSmall([1, 3, 1]), [3, 1])
   assert.deepEqual(dropSmall([2, 4]), [4])
 })
+
+test('dropWhile -- Keeps everything when the first value fails, and nothing when they all pass', () => {
+  assert.deepEqual(dropWhile(x => x > 5, [1, 9]), [1, 9])
+  assert.deepEqual(dropWhile(x => x > 0, [1, 9]), [])
+  assert.deepEqual(dropWhile(x => x > 0, []), [])
+})

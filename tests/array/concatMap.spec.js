@@ -1,3 +1,4 @@
+import map from '../../src/array/map.js'
 import concatMap from '../../src/array/concatMap.js'
 import into from '../../src/function/into.js'
 import take from '../../src/array/take.js'
@@ -44,4 +45,12 @@ test('concatMap -- Works with any iterable', () => {
 
 test('concatMap -- Only arrays are joined in, other values are added as is', () => {
   assert.deepEqual(concatMap(x => x, [[1], 2, [[3]], []]), [1, 2, [3]])
+})
+
+test('concatMap -- As a transducer, stops giving values to later steps once one has enough', () => {
+  const seen = []
+  const note = x => { seen.push(x); return x }
+
+  assert.deepEqual(into([], [concatMap(x => [x, x + 1, x + 2]), map(note), take(1)], [1, 2]), [1])
+  assert.deepEqual(seen, [1])
 })

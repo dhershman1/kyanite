@@ -34,3 +34,8 @@ test('draft -- Is curried', () => {
     d: 8
   })
 })
+
+test('draft -- Handles empty and missing objects', () => {
+  assert.deepEqual(draft(x => x, {}), {})
+  assert.deepEqual(draft(x => x, null), {})
+})

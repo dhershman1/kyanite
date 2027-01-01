@@ -22,6 +22,18 @@ test('insert -- Handles double curry', () => {
   assert.deepEqual(y([1, 2, 3, 4]), [1, 2, 'x', 3, 4])
 })
 
-test('insert -- Sets the id to the current array length', () => {
-  assert.deepEqual(insert(-1, 'b', ['a', 'c', 'd']), ['a', 'c', 'd', 'b'])
+test('insert -- Negative indexes count back from the end', () => {
+  assert.deepEqual(insert(-1, 'b', ['a', 'c', 'd']), ['a', 'c', 'b', 'd'])
+  assert.deepEqual(insert(-3, 'b', ['a', 'c', 'd']), ['b', 'a', 'c', 'd'])
+})
+
+test('insert -- An index out of bounds adds to the end', () => {
+  assert.deepEqual(insert(3, 'b', ['a', 'c', 'd']), ['a', 'c', 'd', 'b'])
+  assert.deepEqual(insert(10, 'b', ['a', 'c', 'd']), ['a', 'c', 'd', 'b'])
+  assert.deepEqual(insert(-4, 'b', ['a', 'c', 'd']), ['a', 'c', 'd', 'b'])
+  assert.deepEqual(insert(-1, 'b', []), ['b'])
+})
+
+test('insert -- Inserts at the start', () => {
+  assert.deepEqual(insert(0, 'x', [1, 2]), ['x', 1, 2])
 })

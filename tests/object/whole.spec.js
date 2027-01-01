@@ -25,3 +25,11 @@ test('whole -- validate all props exist', () => {
 
   assert.deepEqual(fn({ a: 1 }), false)
 })
+
+test('whole -- An empty schema always passes', () => {
+  assert.equal(whole({}, { a: 1 }), true)
+})
+
+test('whole -- Hands the predicates undefined when there is no object', () => {
+  assert.deepEqual(whole({ a: x => x > 1 }, null), false)
+})

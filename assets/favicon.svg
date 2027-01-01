@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <g id="b">
+      <path d="M0-1l-7-5v-21L0-32z" fill="#f5ab35"/>
+      <path d="M0-1l7-5v-21L0-32z" fill="#d9691a"/>
+    </g>
+  </defs>
+  <!-- The same K as the logo with longer arms, so it can still be read in a browser tab -->
+  <g transform="translate(16 32)">
+    <use href="#b"/>
+    <use href="#b" transform="rotate(180)"/>
+    <use href="#b" transform="translate(6) rotate(48) scale(1 1.35)"/>
+    <use href="#b" transform="translate(6) rotate(132) scale(1 1.35)"/>
+  </g>
+</svg>

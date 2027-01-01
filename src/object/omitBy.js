@@ -1,11 +1,11 @@
 import _curry2 from '../_internals/_curry2.js'
-import _assocǃ from '../_internals/_assocǃ.js'
+import _mutAssoc from '../_internals/_mutAssoc.js'
 import _reduce from '../_internals/_reduce.js'
 import keys from './keys.js'
 
 /** @private @type {<T extends object>(fn: (value: any, key: string) => boolean, obj: T) => Partial<T>} */
 const omitBy = (fn, obj) =>
-  _reduce((k, acc) => fn(/** @type {any} */ (obj)[k], k) ? acc : _assocǃ(acc, k, /** @type {any} */ (obj)[k]), {}, keys(obj))
+  _reduce((k, acc) => fn(/** @type {any} */ (obj)[k], k) ? acc : _mutAssoc(acc, k, /** @type {any} */ (obj)[k]), {}, keys(obj))
 
 /**
  * @name omitBy

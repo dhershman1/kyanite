@@ -18,3 +18,12 @@ test('xor -- Is curried', () => {
   assert.deepEqual(b(true), true, 'Returned true when only one param was true')
   assert.deepEqual(b(false), false, 'Returned false when both params are false')
 })
+
+test('xor -- Handles every combination, truthy values count as true', () => {
+  assert.equal(xor(true, true), false)
+  assert.equal(xor(true, false), true)
+  assert.equal(xor(false, true), true)
+  assert.equal(xor(false, false), false)
+  assert.equal(xor(1, 'a'), false)
+  assert.equal(xor(0, 'a'), true)
+})

@@ -13,3 +13,9 @@ test('last -- String functionality', () => {
 
   assert.equal(last(str), 'd')
 })
+
+test('last -- Gives back undefined for an empty list', () => {
+  assert.equal(last([]), undefined)
+  assert.equal(last(''), undefined)
+  assert.equal(last([1]), 1)
+})

@@ -19,3 +19,9 @@ test('findIndex -- It is curried', () => {
 
   assert.deepEqual(f([1, 2, 3, 4, 5, 6]), 5)
 })
+
+test('findIndex -- Finds the first value, and never looks past the end', () => {
+  assert.equal(findIndex(x => x === 1, [1, 2]), 0)
+  assert.equal(findIndex(x => x === undefined, [1, 2]), -1)
+  assert.equal(findIndex(() => true, []), -1)
+})

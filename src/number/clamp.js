@@ -6,11 +6,12 @@ const clamp = (min, max, val) => {
     throw new Error('Min cannot be greater than max in clamp')
   }
 
-  if (val > min && val < max) {
-    return val
+  if (val <= min) {
+    return min
   }
 
-  return val <= min ? min : max
+  // We can't compare NaN, so it can't be above or below, we just return it in that case
+  return val >= max ? max : val
 }
 
 /**
@@ -30,6 +31,7 @@ const clamp = (min, max, val) => {
  * clamp(1, 900, 23) // => 23
  * clamp(1, 900, 901) // => 900
  * clamp(1, 900, 0) // => 1
+ * clamp(1, 900, NaN) // => NaN
  *
  * const fn = clamp(1, 900)
  *

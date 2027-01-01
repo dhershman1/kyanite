@@ -1,11 +1,11 @@
 import _curry2 from '../_internals/_curry2.js'
-import _assocǃ from '../_internals/_assocǃ.js'
+import _mutAssoc from '../_internals/_mutAssoc.js'
 
 /** @private @type {<V = any>(x: ReadonlyArray<PropertyKey>, y: ReadonlyArray<V>) => { [key: string]: V }} */
 const zip = (x, y) => {
   const arr = x.length < y.length ? x : y
 
-  return arr.reduce((acc, _, i) => _assocǃ(acc, x[i], y[i]), {})
+  return arr.reduce((acc, _, i) => _mutAssoc(acc, x[i], y[i]), {})
 }
 
 /**

@@ -40,3 +40,16 @@ test('max -- Works with any iterable', () => {
   assert.equal(max(new Set()), undefined)
   assert.equal(max('abc'), 'c')
 })
+
+test('max -- Returns NaN no matter where it is in the list', () => {
+  assert.equal(max([NaN, 1, 2]), NaN)
+  assert.equal(max([1, NaN, 2]), NaN)
+  assert.equal(max([1, 2, NaN]), NaN)
+})
+
+test('max -- Keeps the first value on a tie, like maxBy', () => {
+  const first = new Date('2018-01-01')
+  const second = new Date('2018-01-01')
+
+  assert.equal(max([first, second]), first)
+})

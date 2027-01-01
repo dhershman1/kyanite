@@ -1,13 +1,21 @@
-import _appendǃ from '../_internals/_appendǃ.js'
 import _curry2 from '../_internals/_curry2.js'
 import _dispatchable from '../_internals/_dispatchable.js'
 import _xfilter from '../_internals/_xfilter.js'
 /** @import { Transformer } from '../_internals/_types.js' */
-import _reduce from '../_internals/_reduce.js'
 
 /** @private @type {<T = any>(fn: (a: T) => boolean, list: ReadonlyArray<T>) => T[]} */
-const filter = (fn, arr) =>
-  _reduce((val, acc) => fn(val) ? _appendǃ(acc, val) : acc, [], arr)
+const filter = (fn, arr) => {
+  const result = []
+
+  // for...of so any iterable works, not just arrays
+  for (const x of arr) {
+    if (fn(x)) {
+      result.push(x)
+    }
+  }
+
+  return result
+}
 
 /**
  * @name filter

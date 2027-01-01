@@ -25,3 +25,9 @@ test('includes -- Finds NaN, comparing with SameValueZero like Array.prototype.i
   assert.ok(includes(0, [-0]))
   assert.equal(includes({}, [{}]), false, 'Objects only match if they are the same object')
 })
+
+test('includes -- Works with strings and empty lists', () => {
+  assert.equal(includes('b', 'abc'), true)
+  assert.equal(includes('z', 'abc'), false)
+  assert.equal(includes(1, []), false)
+})

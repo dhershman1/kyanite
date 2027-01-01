@@ -17,3 +17,12 @@ test('defaultTo -- Is curried', () => {
   assert.deepEqual(fn(undefined), 'foo')
   assert.deepEqual(fn('bar'), 'bar')
 })
+
+test('defaultTo -- Only replaces null, undefined, and NaN', () => {
+  assert.equal(defaultTo(1, null), 1)
+  assert.equal(defaultTo(1, undefined), 1)
+  assert.equal(defaultTo(1, NaN), 1)
+  assert.equal(defaultTo(1, 0), 0)
+  assert.equal(defaultTo(1, ''), '')
+  assert.equal(defaultTo(1, false), false)
+})

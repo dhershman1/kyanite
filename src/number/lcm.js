@@ -2,8 +2,12 @@ import _curry2 from '../_internals/_curry2.js'
 import gcd from './gcd.js'
 
 /** @private @type {(a: number, b: number) => number} */
-const lcm = (a, b) =>
-  Math.abs(Math.floor(a / gcd(a, b) * b))
+const lcm = (a, b) => {
+  const divisor = gcd(a, b)
+
+  // Only 0 and 0 have a divisor of 0, and 0 is the only multiple they share
+  return divisor === 0 ? 0 : Math.abs(Math.floor(a / divisor * b))
+}
 
 /**
  * @name lcm

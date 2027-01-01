@@ -40,3 +40,9 @@ test('eq -- Test curried eq', () => {
   assert.ok(!i({}))
   assert.ok(!i(0))
 })
+
+test('eq -- Tells 0 and -0 apart, and NaN equals itself', () => {
+  assert.equal(eq(0, -0), false)
+  assert.equal(eq(NaN, NaN), true)
+  assert.equal(eq(1, '1'), false)
+})

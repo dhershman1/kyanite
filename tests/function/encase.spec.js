@@ -23,3 +23,8 @@ test('encase -- Is curried', () => {
   assert.deepEqual(en({ a: 0 }), undefined)
   assert.deepEqual(en({ a: { b: { c: 0 } } }), 0)
 })
+
+test('encase -- Hands back undefined for any kind of error', () => {
+  assert.equal(encase(() => { throw 'text' }, 1), undefined) // eslint-disable-line no-throw-literal
+  assert.equal(encase(() => null, 1), null)
+})

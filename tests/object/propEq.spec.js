@@ -21,3 +21,11 @@ test('propEq -- Is curried', () => {
   assert.deepEqual(kids.filter(fn), [fred, rusty])
   assert.deepEqual(kids.filter(gn(10)), [rusty])
 })
+
+test('propEq -- Handles missing keys and missing objects', () => {
+  assert.equal(propEq('b', 1, { a: 1 }), false)
+  assert.equal(propEq('a', 1, null), false)
+  assert.equal(propEq('a', undefined, {}), true)
+  assert.equal(propEq('a', NaN, { a: NaN }), true)
+  assert.equal(propEq('a', 1, { a: '1' }), false)
+})

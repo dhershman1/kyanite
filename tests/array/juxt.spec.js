@@ -36,3 +36,7 @@ test('juxt -- Its curried', () => {
 
   assert.deepEqual(juxt([add, multiply])([2, 3]), [5, 6])
 })
+
+test('juxt -- Handles an empty list of functions', () => {
+  assert.deepEqual(juxt([], [1]), [])
+})

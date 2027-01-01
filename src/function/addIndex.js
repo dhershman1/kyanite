@@ -1,6 +1,3 @@
-import concatMap from '../array/concatMap.js'
-import identity from './identity.js'
-
 /** @private @type {(fn: Function) => Function} */
 const addIndex = fn => (/** @type {any[]} */ ...args) => {
   let idx = 0
@@ -9,7 +6,7 @@ const addIndex = fn => (/** @type {any[]} */ ...args) => {
   const copiedArgs = args.slice()
 
   copiedArgs[0] = (/** @type {any[]} */ ...innerArgs) => {
-    const result = origFn(...concatMap(identity, [innerArgs, [idx, list]]))
+    const result = origFn(...innerArgs, idx, list)
 
     idx += 1
 

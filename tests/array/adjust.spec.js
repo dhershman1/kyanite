@@ -49,3 +49,15 @@ test('adjust -- Returns a copy when the index is out of bounds', () => {
   assert.notEqual(adjust(4, x => x + 1, list), list)
   assert.notEqual(adjust(-6, x => x + 1, list), list)
 })
+
+test('adjust -- Reaches the first and last value from either end', () => {
+  const neg = x => -x
+
+  assert.deepEqual(adjust(0, neg, [1, 2]), [-1, 2])
+  assert.deepEqual(adjust(-2, neg, [1, 2]), [-1, 2])
+  assert.deepEqual(adjust(1, neg, [1, 2]), [1, -2])
+  assert.deepEqual(adjust(-1, neg, [1, 2]), [1, -2])
+  assert.deepEqual(adjust(2, neg, [1, 2]), [1, 2])
+  assert.deepEqual(adjust(-3, neg, [1, 2]), [1, 2])
+  assert.deepEqual(adjust(0, neg, []), [])
+})

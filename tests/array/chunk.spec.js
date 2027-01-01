@@ -29,3 +29,8 @@ test('chunk -- A size of 1 or more than the list length still works', () => {
   assert.deepEqual(chunk(1, [1, 2]), [[1], [2]])
   assert.deepEqual(chunk(5, [1, 2]), [[1, 2]])
 })
+
+test('chunk -- Handles empty lists and a shorter last chunk', () => {
+  assert.deepEqual(chunk(2, []), [])
+  assert.deepEqual(chunk(2, [1, 2, 3]), [[1, 2], [3]])
+})

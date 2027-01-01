@@ -18,3 +18,8 @@ test('reverse -- Does not mutate original array', () => {
   assert.deepEqual(reverse(x), [3, 2, 1])
   assert.deepEqual(x, x)
 })
+
+test('reverse -- Reverses strings', () => {
+  assert.equal(reverse('abc'), 'cba')
+  assert.equal(reverse(''), '')
+})

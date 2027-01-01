@@ -1,7 +1,7 @@
 import _curry2 from '../_internals/_curry2.js'
 
 /** @private @type {(a: number, b: number) => number} */
-const gcd = (a, b) => b ? gcd(b, a % b) : a
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a)
 
 /**
  * @name gcd
@@ -10,7 +10,7 @@ const gcd = (a, b) => b ? gcd(b, a % b) : a
  * @category Number
  * @sig Number -> Number -> Number
  * @description
- * Determines the greatest common denominator of the numbers passed in
+ * Determines the greatest common denominator of the numbers passed in, it's never negative
  * @param {Number} a The First number to use
  * @param {Number} b The Second number to use
  * @return {Number} The Greatest Common Denominator
@@ -20,6 +20,7 @@ const gcd = (a, b) => b ? gcd(b, a % b) : a
  *
  * gcd(80, 90) // => 10
  * gcd(20, 600) // => 20
+ * gcd(4, -6) // => 2
  *
  * // It's also curried
  *

@@ -11,3 +11,13 @@ test('concat -- Joins an array value in, like Array.prototype.concat', () => {
   assert.deepEqual(concat([4, 5], [1, 2, 3]), [1, 2, 3, 4, 5])
   assert.deepEqual(concat([[4]], [1, 2, 3]), [1, 2, 3, [4]])
 })
+
+test('concat -- Handles empty lists and strings', () => {
+  assert.deepEqual(concat([], [1]), [1])
+  assert.deepEqual(concat([1], []), [1])
+  assert.equal(concat('b', 'a'), 'ab')
+})
+
+test('concat -- Only joins arrays one level deep', () => {
+  assert.deepEqual(concat([[1]], [0]), [0, [1]])
+})

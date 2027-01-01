@@ -36,3 +36,13 @@ test('endsWith -- Compares items with SameValueZero', () => {
   assert.ok(endsWith([obj], [1, obj]), 'The same object matches')
   assert.ok(!endsWith([{ a: 1 }], [1, { a: 1 }]), 'An object that looks the same does not')
 })
+
+test('endsWith -- Does not match undefined before the start of the list', () => {
+  assert.equal(endsWith([undefined, 1], [1]), false)
+})
+
+test('endsWith -- NaN only matches NaN', () => {
+  assert.equal(endsWith([NaN], [1]), false)
+  assert.equal(endsWith([1], [NaN]), false)
+  assert.equal(endsWith([NaN], [NaN]), true)
+})

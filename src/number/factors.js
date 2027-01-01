@@ -1,22 +1,32 @@
-import _appendǃ from '../_internals/_appendǃ.js'
+import _mutAppend from '../_internals/_mutAppend.js'
 
 /** @private @type {(n: number) => number[]} */
 const factors = (n = 0) => {
   // Negative numbers have the same factors as their positive counterpart
   const x = Math.abs(n)
+
+  // Only whole numbers have factors, and looking for the ones of Infinity would never end
+  if (!Number.isInteger(x)) {
+    return []
+  }
+
   /** @type {number[]} */
-  const factors = []
-  let quotient = 0
+  const low = []
+  /** @type {number[]} */
+  const high = []
 
-  for (let i = 1; i <= x; i++) {
-    quotient = x / i
+  // Factors come in pairs (36 is 4 * 9), so we only need to look up to the square root to find them all
+  for (let i = 1; i * i <= x; i++) {
+    if (x % i === 0) {
+      _mutAppend(low, i)
 
-    if (quotient === Math.floor(quotient)) {
-      _appendǃ(factors, i)
+      if (i * i !== x) {
+        _mutAppend(high, x / i)
+      }
     }
   }
 
-  return factors
+  return low.concat(high.reverse())
 }
 
 /**

@@ -57,3 +57,12 @@ test('plan -- Handles if the object has the own prop', () => {
     }
   })
 })
+
+test('plan -- Keeps keys that are not in the schema', () => {
+  assert.deepEqual(plan({ a: x => x + 1 }, { a: 1, b: 2 }), { a: 2, b: 2 })
+  assert.deepEqual(plan({}, { a: 1 }), { a: 1 })
+})
+
+test('plan -- Gives back an empty object when there is no object', () => {
+  assert.deepEqual(plan({ a: x => x }, null), {})
+})

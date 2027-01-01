@@ -13,3 +13,9 @@ test('capitalize -- Capitalizes multi word strings', () => {
 test('capitalize -- Handles empty strings', () => {
   assert.equal(capitalize(''), '')
 })
+
+test('capitalize -- Leaves the rest of the string alone', () => {
+  assert.equal(capitalize('1a'), '1a')
+  assert.equal(capitalize('aBC'), 'ABC')
+  assert.equal(capitalize('a'), 'A')
+})

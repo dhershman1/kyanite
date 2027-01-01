@@ -43,3 +43,16 @@ test('min -- Works with any iterable', () => {
 test('min -- Handles negative numbers', () => {
   assert.equal(min([-1, -2]), -2)
 })
+
+test('min -- Returns NaN no matter where it is in the list', () => {
+  assert.equal(min([NaN, 1, 2]), NaN)
+  assert.equal(min([1, NaN, 2]), NaN)
+  assert.equal(min([1, 2, NaN]), NaN)
+})
+
+test('min -- Keeps the first value on a tie, like minBy', () => {
+  const first = new Date('2018-01-01')
+  const second = new Date('2018-01-01')
+
+  assert.equal(min([first, second]), first)
+})

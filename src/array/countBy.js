@@ -1,14 +1,13 @@
 import _curry2 from '../_internals/_curry2.js'
-import _assocǃ from '../_internals/_assocǃ.js'
+import _mutAssoc from '../_internals/_mutAssoc.js'
 import _reduce from '../_internals/_reduce.js'
 
 /** @private @type {<T = any>(fn: (a: T) => string | number, arr: ReadonlyArray<T>) => { [index: string]: number }} */
 const countBy = (fn, arr) =>
   _reduce((a, acc) => {
     const k = fn(a)
-    const _an = _assocǃ(acc, k)
 
-    return Object.prototype.hasOwnProperty.call(acc, k) ? _an(acc[k] + 1) : _an(1)
+    return _mutAssoc(acc, k, Object.prototype.hasOwnProperty.call(acc, k) ? acc[k] + 1 : 1)
   }, {}, arr)
 
 /**

@@ -3,16 +3,19 @@ import isNil from '../function/isNil.js'
 /** @import { Path } from '../_internals/_types.js' */
 
 /** @private @type {(keys: Path, obj: any) => any} */
-const path = ([p, ...keys], obj) => {
-  if (isNil(obj)) {
-    return undefined
+const path = (keys, obj) => {
+  let value = obj
+
+  for (const key of keys) {
+    if (isNil(value)) {
+      return undefined
+    }
+
+    value = value[key]
   }
 
-  if (!keys.length) {
-    return obj[p]
-  }
-
-  return path(keys, obj[p])
+  // An empty path doesn't point at anything
+  return keys.length ? value : undefined
 }
 
 /**

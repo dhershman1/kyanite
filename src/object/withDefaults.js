@@ -1,13 +1,14 @@
 import _curry2 from '../_internals/_curry2.js'
-import _assocǃ from '../_internals/_assocǃ.js'
+import _mutAssoc from '../_internals/_mutAssoc.js'
 import _reduce from '../_internals/_reduce.js'
 import defaultTo from '../function/defaultTo.js'
 import keys from './keys.js'
+import prop from './prop.js'
 
 /** @private @type {<V = any>(def: { [key: string]: V }, obj: any) => any} */
 const withDefaults = (def, obj) =>
   _reduce((k, acc) =>
-    _assocǃ(acc, k, defaultTo(def[k], obj[k])), {}, keys(def))
+    _mutAssoc(acc, k, defaultTo(def[k], prop(k, obj))), {}, keys(def))
 
 /**
  * @name withDefaults
@@ -15,7 +16,7 @@ const withDefaults = (def, obj) =>
  * @since v1.0.0
  * @category Object
  * @sig Object { k: v } -> Object { k: v } -> Object { k: v }
- * @description Fills in non existent property values (null, undefined, and NaN) with the provided defaults.
+ * @description Fills in non existent property values (null, undefined, and NaN) with the provided defaults, a null or undefined object counts as an empty one
  * @param {Object} def An object containing the desired default values
  * @param {Object} obj The data object to check
  * @return {Object} A new object with filled in defaults if needed
@@ -32,6 +33,7 @@ const withDefaults = (def, obj) =>
  * fn({ b: 10, c: 4 }) // => { a: 1, b: 10, c: 4 }
  * fn({ a: 12 }) // => { a: 12, b: 2, c: 3 }
  * fn({}) // => { a: 1, b: 2, c: 3 }
+ * fn(null) // => { a: 1, b: 2, c: 3 }
  */
 export default /** @type {{
   <V = any>(def: { [key: string]: V }): (obj: any) => any

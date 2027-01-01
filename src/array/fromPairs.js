@@ -1,5 +1,5 @@
 import _reduce from '../_internals/_reduce.js'
-import _assocǃ from '../_internals/_assocǃ.js'
+import _mutAssoc from '../_internals/_mutAssoc.js'
 /** @import { KeyValuePair } from '../_internals/_types.js' */
 
 /**
@@ -16,7 +16,7 @@ const fromPairs = pairs =>
       return acc
     }
 
-    return _assocǃ(acc, key, value)
+    return _mutAssoc(acc, key, value)
   }, {}, pairs)
 
 /**

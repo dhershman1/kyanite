@@ -11,3 +11,9 @@ test('split -- Is curried', () => {
 
   assert.deepEqual(sp('abc'), ['a', 'b', 'c'])
 })
+
+test('split -- Handles empty strings, and a separator that is not found', () => {
+  assert.deepEqual(split(',', ''), [''])
+  assert.deepEqual(split(',', 'abc'), ['abc'])
+  assert.deepEqual(split('', 'abc'), ['a', 'b', 'c'])
+})

@@ -35,3 +35,11 @@ test('remove -- Out of bounds indexes return an unchanged copy', () => {
   assert.deepEqual(remove(3, list), [1, 2, 3])
   assert.notEqual(remove(3, list), list)
 })
+
+test('remove -- Removes the first and last value from either end', () => {
+  assert.deepEqual(remove(0, [1, 2, 3]), [2, 3])
+  assert.deepEqual(remove(-3, [1, 2, 3]), [2, 3])
+  assert.deepEqual(remove(2, [1, 2, 3]), [1, 2])
+  assert.deepEqual(remove(-1, [1, 2, 3]), [1, 2])
+  assert.deepEqual(remove(0, []), [])
+})

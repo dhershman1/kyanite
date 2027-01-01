@@ -25,3 +25,11 @@ test('dropLast -- Is curried', () => {
 
   assert.deepEqual(d([1, 2, 3, 4, 5]), [1, 2])
 })
+
+test('dropLast -- Dropping 0, less, or exactly everything', () => {
+  assert.deepEqual(dropLast(0, [1, 2]), [1, 2])
+  assert.deepEqual(dropLast(-1, [1, 2]), [1, 2])
+  assert.deepEqual(dropLast(2, [1, 2]), [])
+  assert.deepEqual(dropLast(3, [1, 2]), [])
+  assert.equal(dropLast(1, 'abc'), 'ab')
+})

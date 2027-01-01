@@ -1,6 +1,5 @@
 import _curry2 from '../_internals/_curry2.js'
-import _appendǃ from '../_internals/_appendǃ.js'
-import rem from '../number/rem.js'
+import _mutAppend from '../_internals/_mutAppend.js'
 
 /** @private @type {<T = any>(size: number, data: ReadonlyArray<T>) => T[][]} */
 const chunk = (size, data) => {
@@ -9,8 +8,14 @@ const chunk = (size, data) => {
     throw new RangeError(`chunk size must be a positive whole number, got ${size}`)
   }
 
-  return data.reduce((acc, _, i) =>
-    rem(size, i) ? acc : _appendǃ(acc, data.slice(i, i + size)), /** @type {any[]} */ ([]))
+  /** @type {any[]} */
+  const result = []
+
+  for (let i = 0; i < data.length; i += size) {
+    _mutAppend(result, data.slice(i, i + size))
+  }
+
+  return result
 }
 
 /**

@@ -38,3 +38,13 @@ test('startsWith -- Compares items with SameValueZero', () => {
   assert.ok(!startsWith([{ a: 1 }], [{ a: 1 }, 2]), 'An object that looks the same does not')
   assert.ok(!startsWith(['1'], [1]))
 })
+
+test('startsWith -- Does not match undefined past the end of the list', () => {
+  assert.equal(startsWith([1, undefined], [1]), false)
+})
+
+test('startsWith -- NaN only matches NaN', () => {
+  assert.equal(startsWith([NaN], [1]), false)
+  assert.equal(startsWith([1], [NaN]), false)
+  assert.equal(startsWith([NaN], [NaN]), true)
+})

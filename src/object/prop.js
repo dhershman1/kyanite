@@ -1,7 +1,8 @@
 import _curry2 from '../_internals/_curry2.js'
+import isNil from '../function/isNil.js'
 
 /** @private @type {<P extends PropertyKey, T>(p: P, obj: T) => P extends keyof NonNullable<T> ? NonNullable<T>[P] | (T extends null | undefined ? undefined : never) : undefined} */
-const prop = (p, obj) => obj ? /** @type {any} */ (obj)[p] : undefined
+const prop = (p, obj) => isNil(obj) ? undefined : /** @type {any} */ (obj)[p]
 
 /**
  * @name prop
@@ -10,7 +11,7 @@ const prop = (p, obj) => obj ? /** @type {any} */ (obj)[p] : undefined
  * @category Object
  * @sig k -> {k: v} -> v | Undefined
  * @description
- * Brings back the indicated property of an object if it exists
+ * Brings back the indicated property of an object if it exists, or undefined when there is no object to look through
  * @param {String|Number} p The key of the property we are looking for
  * @param {Object} obj The object to search through
  * @return {Any} The value that exists at 'obj.p'
@@ -20,6 +21,7 @@ const prop = (p, obj) => obj ? /** @type {any} */ (obj)[p] : undefined
  *
  * prop('thing', { thing: 'test' }) // => 'test'
  * prop('thing', {}) // => undefined
+ * prop('thing', null) // => undefined
  * map(prop('a'), [{ a: 1 }, { a: 2 }, { a: 3 }]) // => [1, 2, 3]
  *
  * // It is also curried

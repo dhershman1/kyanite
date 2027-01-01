@@ -21,3 +21,9 @@ test('pathOr -- Its curried', () => {
   assert.deepEqual(fn(['c', 'd'], { d: { c: 1 } }), 'N/A')
   assert.deepEqual(withKeys({ b: { a: 1 } }), 'N/A')
 })
+
+test('pathOr -- Keeps falsy values that are not null or undefined', () => {
+  assert.equal(pathOr(1, ['a'], { a: 0 }), 0)
+  assert.equal(pathOr(1, ['a'], { a: '' }), '')
+  assert.equal(pathOr(1, ['a'], { a: false }), false)
+})

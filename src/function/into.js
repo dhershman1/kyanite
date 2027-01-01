@@ -1,6 +1,6 @@
 import _curry3 from '../_internals/_curry3.js'
-import _appendǃ from '../_internals/_appendǃ.js'
-import _assocǃ from '../_internals/_assocǃ.js'
+import _mutAppend from '../_internals/_mutAppend.js'
+import _mutAssoc from '../_internals/_mutAssoc.js'
 import transduce from './transduce.js'
 import type from './type.js'
 /** @import { Transducer } from '../_internals/_types.js' */
@@ -16,11 +16,11 @@ const collector = acc => {
 
   switch (kind) {
     case 'Array':
-      return [(x, xs) => _appendǃ(xs, x), [...acc]]
+      return [(x, xs) => _mutAppend(xs, x), [...acc]]
     case 'String':
       return [(x, str) => str + x, acc]
     case 'Object':
-      return [([k, v], obj) => _assocǃ(obj, k, v), { ...acc }]
+      return [([k, v], obj) => _mutAssoc(obj, k, v), { ...acc }]
     default:
       throw new TypeError(`Unsupported type: ${kind}`)
   }

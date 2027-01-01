@@ -1,6 +1,6 @@
 {
   "name": "kyanite",
-  "version": "4.1.0",
+  "version": "5.0.0",
   "description": "A small library of pure functional utilities to make life easier and data better",
   "main": "dist/kyanite.min.cjs",
   "type": "module",
@@ -27,18 +27,19 @@
   },
   "devDependencies": {
     "@rollup/plugin-terser": "1.0.2",
-    "@typescript/typescript6": "^6.0.2",
-    "c8": "^12.0.0",
+    "@typescript/typescript6": "6.0.2",
+    "c8": "12.0.0",
+    "esbuild": "0.28.2",
     "eslint": "10.15.0",
     "jsdoc": "4.0.5",
     "neostandard": "0.14.1",
     "pinet": "2.2.1",
     "rollup": "4.68.5",
-    "rollup-plugin-dts": "^6.5.1",
-    "typescript": "^7.0.2"
+    "rollup-plugin-dts": "6.5.1",
+    "typescript": "7.0.2"
   },
   "scripts": {
-    "prepack": "npm run create && npm run lint && npm test && npm run test:types && npm run build",
+    "prepack": "npm run create && npm run lint && npm test && npm run test:types && npm run build && npm run test:treeshake",
     "create": "node scripts/create-export.js",
     "docs": "jsdoc -c jsdoc.json",
     "docs:serve": "npm run docs && node scripts/serve-docs.js",
@@ -47,6 +48,7 @@
     "test": "node --test \"tests/**/*.spec.js\" tests/examples.js",
     "test:examples": "node --test tests/examples.js",
     "test:cov": "c8 node --test \"tests/**/*.spec.js\"",
+    "test:treeshake": "node --test tests/treeshake.js",
     "test:types": "node node_modules/typescript/bin/tsc -p tests/types/tsconfig.json",
     "coverage": "c8 check-coverage --lines 100 --branches 100 --functions 100 --statements 100",
     "report": "c8 report --reporter=text-lcov > coverage.lcov",

@@ -23,3 +23,15 @@ test('zip -- It is curried', () => {
   assert.deepEqual(z([1, 2, 3, 4]), { a: 1, b: 2, c: 3 })
   assert.deepEqual(z([1, 2]), { a: 1, b: 2 })
 })
+
+test('zip -- Handles empty lists, and the last value wins for a repeated key', () => {
+  assert.deepEqual(zip([], [1]), {})
+  assert.deepEqual(zip(['a', 'a'], [1, 2]), { a: 2 })
+})
+
+test('zip -- Keeps a __proto__ key as a normal key', () => {
+  const result = zip(['__proto__'], [1])
+
+  assert.deepEqual(Object.keys(result), ['__proto__'])
+  assert.equal(Object.getPrototypeOf(result), Object.prototype)
+})

@@ -1,12 +1,12 @@
 import _curry2 from '../_internals/_curry2.js'
-import _assocǃ from '../_internals/_assocǃ.js'
+import _mutAssoc from '../_internals/_mutAssoc.js'
 import _reduce from '../_internals/_reduce.js'
 import keys from './keys.js'
 
 /** @private @type {<T, R1>(fn: (val: T) => R1, data: { [key: string]: T }) => { [key: string]: R1 }} */
 const draft = (fn, obj) =>
   _reduce((key, acc) =>
-    _assocǃ(acc, key, fn(obj[key])), {}, keys(obj))
+    _mutAssoc(acc, key, fn(obj[key])), {}, keys(obj))
 
 /**
  * @name draft

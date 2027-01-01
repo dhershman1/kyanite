@@ -1,10 +1,8 @@
 import _curry2 from '../_internals/_curry2.js'
-import some from '../array/some.js'
-import identity from '../function/identity.js'
 
 /** @private @type {(a: number, b: number) => number} */
 const mod = (a, b) => {
-  if (some(identity, [!Number.isInteger(a), !Number.isInteger(b), b < 1])) {
+  if (!Number.isInteger(a) || !Number.isInteger(b) || b < 1) {
     return NaN
   }
 
