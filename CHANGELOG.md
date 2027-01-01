@@ -1,5 +1,15 @@
 # Changelog
 
+## v4.1.1
+
+### New
+
+- Added a small script to serve up the docs site on `localhost`
+
+### Chore
+
+- Bump [pinet](https://github.com/dhershman1/pinet) to v2.2.1
+
 ## v4.1.0
 
 ### New
