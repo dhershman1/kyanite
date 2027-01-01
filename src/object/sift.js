@@ -11,6 +11,7 @@ const sift = (fn, obj) => _reduce((k, acc) =>
  * @name sift
  * @function
  * @since v0.1.0
+ * @deprecated since v5.0.0, use `pickBy` instead
  * @category Object
  * @sig (a -> Boolean) -> Object -> Object
  * @description Works a lot like an array filter, but for the object data type
