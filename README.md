@@ -1,6 +1,6 @@
 <p align=center>
   <a href="https://kyanite.dusty.codes/" title="Kyanite Documentation">
-    <img alt="Kyanite Logo" src="https://user-images.githubusercontent.com/8997380/48008308-69174500-e0e7-11e8-9a57-ebd558f094f8.png">
+    <img alt="Kyanite Logo" src="https://raw.githubusercontent.com/dhershman1/kyanite/main/assets/logo.png">
   </a>
 </p>
 <br />
@@ -15,7 +15,7 @@
     />
   </a>
   <a href="https://codecov.io/gh/dhershman1/kyanite" >
-    <img src="https://codecov.io/gh/dhershman1/kyanite/branch/master/graph/badge.svg?token=fF0sm70rWH"/>
+    <img src="https://codecov.io/gh/dhershman1/kyanite/branch/main/graph/badge.svg?token=fF0sm70rWH"/>
   </a>
   <a href="https://kyanite.dusty.codes/">
     <img alt="Netlify Status" src="https://api.netlify.com/api/v1/badges/fc0f65da-107d-43d4-9cb3-d74f46f2b472/deploy-status">
@@ -34,7 +34,7 @@ Because I think mineral names are cool
 
 ## Contents
 
-- [View the Changelog](https://github.com/dhershman1/kyanite/blob/master/CHANGELOG.md)
+- [View the Changelog](https://github.com/dhershman1/kyanite/blob/main/CHANGELOG.md)
 - [View the Documentation](https://kyanite.dusty.codes)
 - [Philosophy](#philosophy)
 - [Key Features](#key-features)
