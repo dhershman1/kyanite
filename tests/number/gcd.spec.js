@@ -11,3 +11,10 @@ test('gcd -- Is curried', () => {
 
   assert.equal(x(90), 10)
 })
+
+test('gcd -- Is never negative', () => {
+  assert.equal(gcd(4, -6), 2)
+  assert.equal(gcd(-4, 6), 2)
+  assert.equal(gcd(-4, -6), 2)
+  assert.equal(gcd(-5, 0), 5)
+})
