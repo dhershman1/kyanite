@@ -4,8 +4,11 @@ import _reduce from '../_internals/_reduce.js'
 
 /** @private @type {<T = any>(fn: (a: T) => boolean, list: ReadonlyArray<T>) => [T[], T[]]} */
 const partition = (fn, list) =>
-  _reduce((v, [pass, fail]) =>
-    fn(v) ? [_appendǃ(pass, v), fail] : [pass, _appendǃ(fail, v)], [[], []], list)
+  _reduce((v, acc) => {
+    _appendǃ(acc[fn(v) ? 0 : 1], v)
+
+    return acc
+  }, [[], []], list)
 
 /**
  * @name partition
