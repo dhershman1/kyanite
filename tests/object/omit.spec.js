@@ -45,3 +45,7 @@ test('omit -- Test curried omit array of keys', () => {
 
   assert.deepEqual(results, { cat: 'Mew!' })
 })
+
+test('omit -- Number keys match like they do in pick', () => {
+  assert.deepEqual(omit([1], { 1: 'a', 2: 'b' }), { 2: 'b' })
+})
