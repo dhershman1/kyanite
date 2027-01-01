@@ -22,8 +22,8 @@ const reduceRight = (fn, acc, arr) => {
  * @since v0.10.0
  * @category Array
  * @sig ((a, b) -> b) -> b -> [a] -> b
- * @description Similar to reduce except this moves through the array starting from the right
- * The reducer function accepts the params a bit differently than the vanilla counterpart
+ * @description Similar to reduce except this moves through the array starting from the right.
+ * The reducer function accepts the params a bit differently than the vanilla counterpart.
  * As the reducer should expect the value first, and the accumulator second
  * @param {Function} fn The iterator function to call for the reduce
  * @param {Any} acc The init value to start the accumulator at

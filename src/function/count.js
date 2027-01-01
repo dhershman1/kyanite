@@ -27,7 +27,7 @@ const count = a => {
  * @since v0.11.0
  * @category Function
  * @sig a -> Number
- * @description Counts the number of values within a collection of data
+ * @description Counts the number of values within a collection of data.
  * Supports arrays, strings, objects, Maps, and Sets. Any other type throws a TypeError
  * @param {Array|String|Object|Map|Set} a The data to count
  * @return {Number} The number of counted values within the provided data

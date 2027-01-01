@@ -10,7 +10,7 @@ const fold = (fn, arr) => arr.reduce(flip(fn))
  * @since v0.13.0
  * @category Array
  * @sig (a -> acc -> b) -> [a] -> b
- * @description Takes an array and folds it using a function, basically a reduce without the need to send an initial accumulator value
+ * @description Takes an array and folds it using a function, basically a reduce without the need to send an initial accumulator value.
  * The first value of the array is used as the starting accumulator, so like `Array.prototype.reduce` an empty array throws a TypeError
  * @param  {Function} fn The function used/called during the fold
  * @param  {Array} arr The array we want to fold/reduce down

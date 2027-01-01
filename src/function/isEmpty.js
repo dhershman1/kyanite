@@ -10,7 +10,7 @@ const isEmpty = x => isNil(x) || !count(x)
  * @since v0.1.0
  * @category Function
  * @sig a -> Boolean
- * @description Determines if the entered value is empty or not
+ * @description Determines if the entered value is empty or not.
  * Supports arrays, strings, objects, Maps, Sets, null, and undefined. Any other type throws a TypeError
  * @param  {Any} x Value to check against
  * @return {Boolean} Returns the boolean after running our check

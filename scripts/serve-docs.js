@@ -9,7 +9,10 @@ const port = Number(process.env.PORT ?? 8082)
 const types = {
   '.css': 'text/css',
   '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript'
+  '.ico': 'image/x-icon',
+  '.js': 'text/javascript',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml'
 }
 
 /**

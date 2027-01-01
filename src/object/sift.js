@@ -14,7 +14,7 @@ const sift = (fn, obj) => _reduce((k, acc) =>
  * @deprecated since v5.0.0, use `pickBy` instead
  * @category Object
  * @sig (a -> Boolean) -> Object -> Object
- * @description Works a lot like an array filter, but for the object data type
+ * @description Works a lot like an array filter, but for the object data type.
  * Accepts a function and an object, it then runs the function against each value
  * @param {Function} fn A function to run against the values within the object
  * @param {Object} obj The object to sift through
