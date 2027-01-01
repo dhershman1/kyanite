@@ -6,9 +6,8 @@ import _reduce from '../_internals/_reduce.js'
 const countBy = (fn, arr) =>
   _reduce((a, acc) => {
     const k = fn(a)
-    const _an = _assocǃ(acc, k)
 
-    return Object.prototype.hasOwnProperty.call(acc, k) ? _an(acc[k] + 1) : _an(1)
+    return _assocǃ(acc, k, Object.prototype.hasOwnProperty.call(acc, k) ? acc[k] + 1 : 1)
   }, {}, arr)
 
 /**
