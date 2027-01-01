@@ -27,3 +27,7 @@ test('clamp -- Throws error', () => {
     assert.equal(err.message, 'Min cannot be greater than max in clamp')
   }
 })
+
+test('clamp -- Gives back NaN for NaN', () => {
+  assert.equal(clamp(0, 10, NaN), NaN)
+})
