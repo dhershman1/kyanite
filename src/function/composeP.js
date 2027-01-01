@@ -1,8 +1,9 @@
 import _curry3 from '../_internals/_curry3.js'
+import pipeP from './pipeP.js'
 
-/** @private @type {<T = any, R1 = any, R2 = any>(fn: (data: R1) => Promise<R2>, gn: (data: T) => Promise<R1>, data: T) => Promise<R2>} */
+/** @private @type {<T = any, R1 = any, R2 = any>(fn: (data: R1) => R2 | Promise<R2>, gn: (data: T) => R1 | Promise<R1>, data: T) => Promise<R2>} */
 const composeP = (fn, gn, a) =>
-  gn(a).then(fn)
+  pipeP([gn, fn], a)
 
 /**
  * @name composeP
@@ -10,7 +11,7 @@ const composeP = (fn, gn, a) =>
  * @since v0.10.0
  * @category Function
  * @sig (a -> Promise b) -> (b -> Promise c) -> a -> (a -> Promise c)
- * @description Applies async functions that return a promise from right to left
+ * @description Applies async functions from right to left, like `pipeP` functions that don't return a promise work too
  * @param {Function} fn The second async function to apply
  * @param {Function} gn The first async function to apply
  * @param {Any} a The data to apply the functions to
@@ -30,10 +31,10 @@ const composeP = (fn, gn, a) =>
  *
  */
 export default /** @type {{
-  <R1 = any, R2 = any>(fn: (data: R1) => Promise<R2>): {
-    <T = any>(gn: (data: T) => Promise<R1>): (data: T) => Promise<R2>
-    <T = any>(gn: (data: T) => Promise<R1>, data: T): Promise<R2>
+  <R1 = any, R2 = any>(fn: (data: R1) => R2 | Promise<R2>): {
+    <T = any>(gn: (data: T) => R1 | Promise<R1>): (data: T) => Promise<R2>
+    <T = any>(gn: (data: T) => R1 | Promise<R1>, data: T): Promise<R2>
   }
-  <T = any, R1 = any, R2 = any>(fn: (data: R1) => Promise<R2>, gn: (data: T) => Promise<R1>): (data: T) => Promise<R2>
-  <T = any, R1 = any, R2 = any>(fn: (data: R1) => Promise<R2>, gn: (data: T) => Promise<R1>, data: T): Promise<R2>
+  <T = any, R1 = any, R2 = any>(fn: (data: R1) => R2 | Promise<R2>, gn: (data: T) => R1 | Promise<R1>): (data: T) => Promise<R2>
+  <T = any, R1 = any, R2 = any>(fn: (data: R1) => R2 | Promise<R2>, gn: (data: T) => R1 | Promise<R1>, data: T): Promise<R2>
 }} */ (_curry3(composeP))
