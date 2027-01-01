@@ -1,12 +1,30 @@
 # Changelog
 
-## v4.1.1
+## v5.0.0
+
+### Breaking Changes
+
+- `isPrime` now gives back `false` for anything that isn't a whole number
+  - This includes numbers in a string, like `'7'`, you'll need to convert them to a `Number` first
+- `sortBy` runs your function once per value instead of on every comparison
+  - It also runs for a list with only one value, before it was skipped since there was nothing to compare
 
 ### New
 
 - Kyanites fully tree shakable now, in the sense of only bringing in map, doesn't bring in all of the package because everything support partial execution
   - `import { add } from 'kyanite'` went from about 9.5 KB to 160 bytes minified with esbuild, and from 1.3 KB to 160 bytes with Rollup
 - Added a small script to serve up the docs site on `localhost`
+
+### Improved
+
+- `factors` only looks up to the square root, so large numbers are hundreds of times faster
+- `sortBy` is a lot faster when the function does real work, like parsing a date (about 10 times for 1,000 values)
+- `height`, and `count` and `isEmpty` with objects, no longer read every value just to count the keys
+- `filter`, `reject`, `partition`, `groupBy`, `countBy`, `chunk`, `path`, `propEq`, `notEq`, `mod`, `tail`, `isPrime`, `max`, `min`, `sum`, and `omit` with a lot of keys are faster as well
+
+### Fixed
+
+- `factors(Infinity)` gives back an empty array instead of never finishing
 
 ### Chore
 
