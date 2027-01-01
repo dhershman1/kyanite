@@ -1,5 +1,5 @@
 /** @private @type {<T = any>(list: ReadonlyArray<T>) => T[]} */
-const tail = ([, ...rest]) => rest
+const tail = list => Array.isArray(list) ? list.slice(1) : [...list].slice(1)
 
 /**
  * @name tail
