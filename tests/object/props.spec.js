@@ -13,3 +13,8 @@ test('props -- Is curried', () => {
 
   assert.deepEqual(g({ a: 1, b: 2, c: 3 }), [1, 2])
 })
+
+test('props -- Gives back undefined for each key when there is no object', () => {
+  assert.deepEqual(props(['a', 'b'], null), [undefined, undefined])
+  assert.deepEqual(props(['a'], undefined), [undefined])
+})

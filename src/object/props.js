@@ -1,9 +1,10 @@
 import _curry2 from '../_internals/_curry2.js'
 import map from '../array/map.js'
+import prop from './prop.js'
 
 /** @private @type {<P extends string, T = any>(keys: ReadonlyArray<P>, obj: Record<P, T>) => T[]} */
 const props = (keys, obj) =>
-  map(k => obj[k], keys)
+  map(k => /** @type {any} */ (prop(k, obj)), keys)
 
 /**
  * @name props
@@ -11,7 +12,7 @@ const props = (keys, obj) =>
  * @since v0.4.0
  * @category Object
  * @sig Object { k: v } -> Array v
- * @description Pulls a list of values from an object and returns them as an array
+ * @description Pulls a list of values from an object and returns them as an array, they're all undefined when there is no object to look through
  * @param {Array} keys The list of properties to get values from
  * @param {Object} obj The object to map through
  * @return {Array} An array of values pulled from the object
