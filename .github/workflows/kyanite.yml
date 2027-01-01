@@ -35,6 +35,8 @@ jobs:
         run: npm run coverage
       - name: Build
         run: npm run build
+      - name: Test Tree Shaking
+        run: npm run test:treeshake
       - name: Run Report
         if: matrix.node-version == '24.x'
         run: npm run report
