@@ -12,7 +12,7 @@ const max = list => {
       return _reduced(x)
     }
 
-    return acc === none || x >= acc ? x : acc
+    return acc === none || x > acc ? x : acc
   }, none, list)
 
   return result === none ? undefined : result
@@ -26,6 +26,7 @@ const max = list => {
  * @sig [Number|String] -> Number|String
  * @description
  * Iterates through an array to find the max value, if the array has a `NaN` in it the result is `NaN`
+ * On a tie the first value found is kept, like `maxBy`
  * @param {Array|Iterable} list The Array (or any iterable) to iterate through
  * @return {Any} The found or "deemed" maximum value of the array, or undefined for an empty array
  *
