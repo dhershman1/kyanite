@@ -37,3 +37,11 @@ test('maxBy -- Keeps the first value on a tie, and calls fn once per value', () 
   assert.equal(result.id, 'a')
   assert.equal(calls, 2)
 })
+
+test('maxBy -- Returns the value with a NaN key no matter where it is in the list', () => {
+  const bad = { v: NaN }
+
+  assert.equal(maxBy(x => x.v, [bad, { v: 1 }, { v: 2 }]), bad)
+  assert.equal(maxBy(x => x.v, [{ v: 1 }, bad, { v: 2 }]), bad)
+  assert.equal(maxBy(x => x.v, [{ v: 1 }, { v: 2 }, bad]), bad)
+})

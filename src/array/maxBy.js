@@ -13,6 +13,11 @@ const maxBy = (fn, list) => {
   for (const x of list) {
     const key = fn(x)
 
+    // NaN can't be compared, so like max the first one found is the result
+    if (Number.isNaN(key)) {
+      return x
+    }
+
     if (!found || key > bestKey) {
       found = true
       best = x
@@ -31,6 +36,7 @@ const maxBy = (fn, list) => {
  * @sig (a -> b) -> [a] -> a
  * @description
  * Finds the maximum value in an array by applying a provided function to the value first before comparing it, like `max` an empty array gives back undefined
+ * If the function gives back `NaN` for a value, the first value it does that for is the result
  * @param {Function} fn The function to apply to each value of the array
  * @param {Array|Iterable} list The Array (or any iterable) to iterate through
  * @return {Any} The found or "deemed" maximum value of the array, or undefined for an empty array
