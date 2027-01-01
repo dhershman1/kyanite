@@ -8,6 +8,11 @@
   - This includes numbers in a string, like `'7'`, you'll need to convert them to a `Number` first
 - `sortBy` runs your function once per value instead of on every comparison
   - It also runs for a list with only one value, before it was skipped since there was nothing to compare
+- `max` and `min` give back `NaN` when the list has one in it, like `Math.max` and `Math.min`
+  - `maxBy` and `minBy` give back the first value your function returns `NaN` for
+- `clamp` gives back `NaN` for `NaN` instead of the maximum
+- `gcd` is never negative, `gcd(4, -6)` is now `2` instead of `-2`
+- `omit` matches number keys like `pick` does, `omit([1], { 1: 'a', 2: 'b' })` is now `{ 2: 'b' }`
 
 ### New
 
@@ -49,6 +54,9 @@ Measured on Node 24, your numbers will depend on your machine and data. Really s
 ### Fixed
 
 - `factors(Infinity)` gives back an empty array instead of never finishing
+- `round` works with really small and really large numbers like `1e-7` and `1e21`, and with a negative precision like `round(-2, 1234)`
+  - They all came back with `NaN` before
+- `lcm(0, 0)` gives back `0` instead of `NaN`
 
 ### Chore
 
