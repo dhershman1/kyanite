@@ -1,9 +1,10 @@
 import _curry3 from '../_internals/_curry3.js'
+import prop from './prop.js'
 /** @import { Arity1Fn } from '../_internals/_types.js' */
 
 /** @private @type {<T = any>(key: string, fn: Arity1Fn, acc: T) => T} */
 const over = (key, fn, acc) =>
-  Object.assign({}, acc, { [key]: fn(/** @type {any} */ (acc)[key]) })
+  Object.assign({}, acc, { [key]: fn(prop(key, acc)) })
 
 /**
  * @name over
@@ -11,7 +12,7 @@ const over = (key, fn, acc) =>
  * @since v0.10.1
  * @sig String -> Function -> Object -> Object
  * @category Object
- * @description Applies a function to a value within an object
+ * @description Applies a function to a value within an object, a null or undefined object counts as an empty one
  * @param {String} key The key to look for within the object
  * @param {Function} fn The function to apply to the value
  * @param {Object} acc The object accumulator
