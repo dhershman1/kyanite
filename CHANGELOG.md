@@ -13,6 +13,18 @@
 - `clamp` gives back `NaN` for `NaN` instead of the maximum
 - `gcd` is never negative, `gcd(4, -6)` is now `2` instead of `-2`
 - `omit` matches number keys like `pick` does, `omit([1], { 1: 'a', 2: 'b' })` is now `{ 2: 'b' }`
+- `insert` counts back from the end with a negative index, like `adjust`, `update`, and `remove`. `insert(-1, 'x', [1, 2, 3])` is now `[1, 2, 'x', 3]` instead of adding to the end
+- `prop` only gives back `undefined` for a `null` or `undefined` object, other falsy values are looked through like `path` does. `prop('length', '')` is now `0`
+  - `propOr`, `propEq`, and `pluck` are built on it so they do the same
+- `props` and `propSatisfies` treat a `null` or `undefined` object like `prop` does, instead of throwing
+- `composeP` works with functions that aren't async, like `pipeP`
+  - If the first function throws you get a rejected promise now, instead of an error right away
+  - If the data is a promise it's waited for first, so your function is given its value instead of the promise
+
+### Deprecated
+
+- `sift` is deprecated and will be removed in `v6.0.0`, use `pickBy` instead. It takes the same arguments: `sift(fn, obj)` becomes `pickBy(fn, obj)`
+  - `pickBy` also gives your function the key as a 2nd argument, so watch out for functions that do something with one
 
 ### New
 
