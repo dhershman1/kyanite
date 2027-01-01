@@ -102,6 +102,7 @@ expectType<Promise<string>>()(composeP(bar, foo, '100'))
 expectType<Promise<string>>()(composeP(bar, foo)('100'))
 expectType<Promise<string>>()(composeP(bar)(foo, '100'))
 expectType<Promise<string>>()(composeP(bar)(foo)('100'))
+expectType<Promise<number>>()(composeP((x: number) => x + 1, (x: string) => x.length, 'abc'))
 
 // converge
 const nums = [1, 2, 3, 4, 5, 6, 7]
