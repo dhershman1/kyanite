@@ -1,10 +1,9 @@
 import _curry3 from '../_internals/_curry3.js'
 import eq from '../function/eq.js'
-import compose from '../function/compose.js'
 import prop from './prop.js'
 
 /** @private @type {<T = any>(key: PropertyKey, val: T, obj: object) => boolean} */
-const propEq = (key, val, obj) => compose(eq(val), /** @type {(a: any) => any} */ (prop(key)), obj)
+const propEq = (key, val, obj) => eq(val, /** @type {any} */ (prop)(key, obj))
 
 /**
  * @name propEq
