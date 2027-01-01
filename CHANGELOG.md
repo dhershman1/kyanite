@@ -22,6 +22,30 @@
 - `height`, and `count` and `isEmpty` with objects, no longer read every value just to count the keys
 - `filter`, `reject`, `partition`, `groupBy`, `countBy`, `chunk`, `path`, `propEq`, `notEq`, `mod`, `tail`, `isPrime`, `max`, `min`, `sum`, and `omit` with a lot of keys are faster as well
 
+How much less time each one takes compared to `v4.1.0`:
+
+| Function | Time saved | Before | After | Faster |
+| --- | --- | ---: | ---: | ---: |
+| `factors(1000000)` | `████████████████████` >99% | 2.2 ms | 4.4 µs | 495x |
+| `height`, 20 keys | `███████████████████░` 95% | 711 ns | 35 ns | 20x |
+| `isEmpty`, object with 20 keys | `██████████████████░░` 92% | 731 ns | 55 ns | 13x |
+| `sortBy` a parsed date, 1,000 items | `██████████████████░░` 89% | 4.0 ms | 424 µs | 9.5x |
+| `filter` with `propEq`, 1,000 items | `█████████████████░░░` 83% | 88 µs | 15 µs | 6.0x |
+| `max`, 1,000 items | `████████████████░░░░` 81% | 21 µs | 4.0 µs | 5.4x |
+| `omit` 300 of 600 keys | `████████████████░░░░` 78% | 320 µs | 72 µs | 4.5x |
+| `tail`, 1,000 items | `███████████████░░░░░` 76% | 5.9 µs | 1.4 µs | 4.2x |
+| `path`, 4 levels deep | `█████████████░░░░░░░` 66% | 116 ns | 40 ns | 2.9x |
+| `sum`, 1,000 items | `████████████░░░░░░░░` 59% | 29 µs | 12 µs | 2.4x |
+| `chunk`, 1,000 items | `███████████░░░░░░░░░` 54% | 6.3 µs | 2.9 µs | 2.2x |
+| `isPrime(1000000007)` | `██████████░░░░░░░░░░` 50% | 87 µs | 43 µs | 2.0x |
+| `countBy`, 1,000 items | `████████░░░░░░░░░░░░` 42% | 67 µs | 39 µs | 1.7x |
+| `filter`, 1,000 items | `████████░░░░░░░░░░░░` 39% | 29 µs | 18 µs | 1.6x |
+| `partition`, 1,000 items | `████████░░░░░░░░░░░░` 38% | 45 µs | 28 µs | 1.6x |
+| `groupBy`, 1,000 items | `███████░░░░░░░░░░░░░` 35% | 77 µs | 50 µs | 1.5x |
+| `sortBy` a property, 1,000 items | `████░░░░░░░░░░░░░░░░` 18% | 301 µs | 246 µs | 1.2x |
+
+Measured on Node 24, your numbers will depend on your machine and data. Really small inputs can be slightly slower, like `factors(36)` or using `sortBy` on a few items, but only by a fraction of a microsecond
+
 ### Fixed
 
 - `factors(Infinity)` gives back an empty array instead of never finishing
