@@ -27,3 +27,11 @@ test('map -- Still maps lists after being used as a transducer', () => {
   into([], [dbl], [1])
   assert.deepEqual(dbl([1, 2]), [2, 4])
 })
+
+test('map -- Handles empty lists, and only passes along the value', () => {
+  const args = []
+
+  assert.deepEqual(map(x => x, []), [])
+  map((...all) => args.push(all), [1, 2])
+  assert.deepEqual(args, [[1], [2]])
+})

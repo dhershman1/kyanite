@@ -29,3 +29,7 @@ test('reduce -- Understands how to use reduced', () => {
   assert.deepEqual(reduceRight((item, acc) => item <= 3 ? reduced(acc) : acc.concat(item), [], tmp), [5, 4])
   assert.deepEqual(reduceRight((x, acc) => acc.length === 3 ? reduced(acc) : acc.concat(x * 2), [], tmp), [10, 8, 6])
 })
+
+test('reduceRight -- Hands back the starting value for an empty list', () => {
+  assert.equal(reduceRight((x, acc) => acc + x, 5, []), 5)
+})

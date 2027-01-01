@@ -42,3 +42,9 @@ test('takeWhile -- As a transducer, stops reading at the first failure', () => {
   into([], [count, takeWhile(x => x < 2)], [1, 2, 3, 4])
   assert.equal(calls, 2)
 })
+
+test('takeWhile -- Takes nothing when the first value fails', () => {
+  assert.deepEqual(takeWhile(x => x > 5, [1, 9]), [])
+  assert.deepEqual(takeWhile(x => x > 5, []), [])
+  assert.equal(takeWhile(x => x !== 'c', 'abcd'), 'ab')
+})

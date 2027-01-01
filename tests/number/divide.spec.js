@@ -21,3 +21,8 @@ test('divide -- Is curried', () => {
   assert.equal(d(15), 5)
   assert.equal(d2(15), 3)
 })
+
+test('divide -- Dividing by zero follows JavaScript', () => {
+  assert.equal(divide(0, 5), Infinity)
+  assert.equal(divide(0, 0), NaN)
+})

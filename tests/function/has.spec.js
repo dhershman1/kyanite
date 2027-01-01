@@ -41,3 +41,20 @@ test('has -- Throws error for bad type (RegExp)', () => {
     assert.deepEqual(e.message, 'Unsupported type: RegExp')
   }
 })
+
+test('has -- Works with an arguments object', () => {
+  const args = (function () { return arguments })('a')
+
+  assert.equal(has('0', args), true)
+  assert.equal(has('1', args), false)
+})
+
+test('has -- Only finds own keys, and finds keys with a missing value', () => {
+  assert.equal(has('toString', {}), false)
+  assert.equal(has('a', { a: undefined }), true)
+})
+
+test('has -- Throws for null and undefined', () => {
+  assert.throws(() => has('a', null), { name: 'TypeError', message: 'Unsupported type: Null' })
+  assert.throws(() => has('a', undefined), { name: 'TypeError', message: 'Unsupported type: Undefined' })
+})

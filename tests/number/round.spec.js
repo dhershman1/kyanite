@@ -31,3 +31,10 @@ test('round -- Rounds to tens and hundreds with a negative precision', () => {
   assert.equal(round(-1, 1235), 1240)
   assert.equal(round(-3, 499), 0)
 })
+
+test('round -- Rounds halves up, and leaves whole numbers alone', () => {
+  assert.equal(round(0, 2.5), 3)
+  assert.equal(round(0, -2.5), -2)
+  assert.equal(round(2, 1.005), 1.01)
+  assert.equal(round(2, 5), 5)
+})

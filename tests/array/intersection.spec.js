@@ -35,3 +35,9 @@ test('intersection -- Works with any iterable', () => {
   assert.deepEqual(intersection('abc', 'bcd'), ['b', 'c'])
   assert.deepEqual(intersection(new Set([1, 2, 3]), new Set([3, 2])), [2, 3])
 })
+
+test('intersection -- Handles empty lists and nothing in common', () => {
+  assert.deepEqual(intersection([], [1]), [])
+  assert.deepEqual(intersection([1], []), [])
+  assert.deepEqual(intersection([1], [2]), [])
+})

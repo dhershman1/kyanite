@@ -43,3 +43,8 @@ test('path -- Returns falsy values', () => {
 test('path -- Returns undefined for an empty path', () => {
   assert.equal(path([], { a: 1 }), undefined)
 })
+
+test('path -- Goes through arrays', () => {
+  assert.equal(path(['a', 0, 'b'], { a: [{ b: 5 }] }), 5)
+  assert.equal(path(['a', 1, 'b'], { a: [{ b: 5 }] }), undefined)
+})

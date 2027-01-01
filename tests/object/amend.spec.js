@@ -19,3 +19,9 @@ test('amend -- Is curried', () => {
   assert.deepEqual(fn({ a: 1 }), { a: 1, b: 2 })
   assert.deepEqual(fn({ c: 3 }), { c: 3, b: 2 })
 })
+
+test('amend -- The second object wins, and missing objects are skipped', () => {
+  assert.deepEqual(amend({ a: 1, b: 1 }, { b: 2 }), { a: 1, b: 2 })
+  assert.deepEqual(amend({ a: 1 }, null), { a: 1 })
+  assert.deepEqual(amend(null, { a: 1 }), { a: 1 })
+})

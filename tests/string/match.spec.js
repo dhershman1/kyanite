@@ -13,3 +13,11 @@ test('match -- Is curried', () => {
   assert.deepEqual(fn('bananas'), ['ba', 'na', 'na'])
   assert.deepEqual(fn('why'), null)
 })
+
+test('match -- Gives back null when nothing matches', () => {
+  assert.equal(match(/x/, 'abc'), null)
+})
+
+test('match -- Gives back every match with a global regex', () => {
+  assert.deepEqual(match(/b/g, 'abcb'), ['b', 'b'])
+})

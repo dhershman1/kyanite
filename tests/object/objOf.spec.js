@@ -31,3 +31,10 @@ test('objOf -- handles undefined values', (t) => {
 
   assert.deepEqual(result, expected, 'The object should handle undefined values correctly')
 })
+
+test('objOf -- Keeps a __proto__ key as a normal key', () => {
+  const result = objOf('__proto__', 1)
+
+  assert.deepEqual(Object.keys(result), ['__proto__'])
+  assert.equal(Object.getPrototypeOf(result), Object.prototype)
+})

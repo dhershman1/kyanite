@@ -17,3 +17,13 @@ test('reduced -- Test directly', () => {
 
   assert.deepEqual(reduced(x), x)
 })
+
+test('reduced -- Does not wrap a value twice', () => {
+  const once = reduced(1)
+
+  assert.equal(reduced(once), once)
+})
+
+test('reduced -- Can stop with a falsy value', () => {
+  assert.equal(reduce((x, acc) => x === 2 ? reduced(0) : acc + x, 0, [1, 2, 3]), 0)
+})

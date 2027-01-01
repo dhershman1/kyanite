@@ -23,3 +23,11 @@ test('within -- Is curried teir 2', () => {
   assert.ok(b(9))
   assert.ok(!b(11))
 })
+
+test('within -- Leaves out both ends', () => {
+  assert.equal(within(1, 3, 1), false)
+  assert.equal(within(1, 3, 3), false)
+  assert.equal(within(1, 3, 2), true)
+  assert.equal(within(1, 3, 4), false)
+  assert.equal(within(1, 3, NaN), false)
+})

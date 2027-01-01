@@ -17,3 +17,13 @@ test('both -- Is curried', () => {
   assert.ok(b(15))
   assert.ok(!b(9))
 })
+
+test('both -- Only runs the second function when the first one passes', () => {
+  let calls = 0
+  const count = () => { calls++; return true }
+
+  assert.equal(both(() => false, count, 1), false)
+  assert.equal(calls, 0)
+  assert.equal(both(() => true, count, 1), true)
+  assert.equal(calls, 1)
+})

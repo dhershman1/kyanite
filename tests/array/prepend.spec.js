@@ -21,3 +21,10 @@ test('prepend -- Adds an array as a single value', () => {
   assert.deepEqual(prepend([1], [[2], [3]]), [[1], [2], [3]])
   assert.deepEqual(prepend([1, 2], [3]), [[1, 2], 3])
 })
+
+test('prepend -- Leaves the original list alone', () => {
+  const list = [1]
+
+  assert.deepEqual(prepend(0, list), [0, 1])
+  assert.deepEqual(list, [1])
+})

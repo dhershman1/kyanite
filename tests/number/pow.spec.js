@@ -21,3 +21,9 @@ test('pow -- Is curried', () => {
 
   assert.equal(p(7), 343)
 })
+
+test('pow -- Handles zero, negative, and fractional exponents', () => {
+  assert.equal(pow(0, 5), 1)
+  assert.equal(pow(-1, 2), 0.5)
+  assert.equal(pow(0.5, 9), 3)
+})

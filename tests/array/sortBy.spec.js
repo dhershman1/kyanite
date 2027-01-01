@@ -51,3 +51,7 @@ test('sortBy -- Puts undefined last without running the function on it', () => {
 test('sortBy -- Keeps the order of ties', () => {
   assert.deepEqual(sortBy(x => x.length, ['bb', 'a', 'cc', 'd', 'aa']), ['a', 'd', 'bb', 'cc', 'aa'])
 })
+
+test('sortBy -- Handles empty lists', () => {
+  assert.deepEqual(sortBy(x => x, []), [])
+})

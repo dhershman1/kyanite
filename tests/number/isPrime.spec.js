@@ -37,3 +37,9 @@ test('isPrime -- Only whole numbers can be prime', () => {
   assert.equal(isPrime(1.1), false)
   assert.equal(isPrime(Infinity), false)
 })
+
+test('isPrime -- Gives back false for odd numbers that are not prime', () => {
+  assert.equal(isPrime(9), false)
+  assert.equal(isPrime(49), false)
+  assert.equal(isPrime(1), false)
+})

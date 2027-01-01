@@ -43,3 +43,8 @@ test('keys -- Object with no own properties', () => {
   const obj = Object.create({ a: 1 })
   assert.deepEqual(keys(obj), [])
 })
+
+test('keys -- Gives back an empty array for an empty object and null', () => {
+  assert.deepEqual(keys({}), [])
+  assert.deepEqual(keys(null), [])
+})

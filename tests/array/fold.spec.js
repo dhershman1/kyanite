@@ -19,3 +19,7 @@ test('fold -- Is curried', () => {
 test('fold -- Throws on an empty list, there is nothing to start from', () => {
   assert.throws(() => fold((a, acc) => a + acc, []), TypeError)
 })
+
+test('fold -- Hands back the only value of a list without running the function', () => {
+  assert.equal(fold(() => { throw new Error('ran') }, [1]), 1)
+})

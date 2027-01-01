@@ -14,3 +14,9 @@ test('rem -- Is curried', () => {
 
   assert.equal(r(12), 2)
 })
+
+test('rem -- Keeps the sign of the dividend, unlike mod', () => {
+  assert.equal(rem(5, -7), -2)
+  assert.equal(rem(-5, 7), 2)
+  assert.equal(rem(0, 5), NaN)
+})

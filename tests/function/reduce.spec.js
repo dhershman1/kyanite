@@ -56,3 +56,7 @@ test('reduce -- Handling Map data types', () => {
 
   assert.deepEqual(fn(new Map([['a', 1], ['b', 2], ['c', 3], ['d', 4]])), [1, 2])
 })
+
+test('reduce -- Hands back the starting value for an empty list', () => {
+  assert.equal(reduce((x, acc) => acc + x, 5, []), 5)
+})

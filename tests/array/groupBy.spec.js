@@ -65,3 +65,7 @@ test('groupBy -- Keeps a __proto__ group as its own key', () => {
   assert.deepEqual(results.__proto__, ['__proto__', '__proto__']) // eslint-disable-line no-proto
   assert.equal(Object.getPrototypeOf(results), Object.prototype, 'The prototype is untouched')
 })
+
+test('groupBy -- Handles keys that exist on every object', () => {
+  assert.deepEqual(groupBy(x => x, ['toString', 'toString']), { toString: ['toString', 'toString'] })
+})

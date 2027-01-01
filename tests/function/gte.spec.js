@@ -19,3 +19,8 @@ test('gte -- Is curried', () => {
   assert.ok(g(1))
   assert.ok(g(2))
 })
+
+test('gte -- Compares equal values', () => {
+  assert.equal(gte(1, 1), true)
+  assert.equal(gte(2, 1), false)
+})

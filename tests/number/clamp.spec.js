@@ -21,11 +21,8 @@ test('clamp -- Is curried', () => {
 })
 
 test('clamp -- Throws error', () => {
-  try {
-    clamp(900, 1, 30)
-  } catch (err) {
-    assert.equal(err.message, 'Min cannot be greater than max in clamp')
-  }
+  assert.throws(() => clamp(900, 1, 30), { message: 'Min cannot be greater than max in clamp' })
+  assert.equal(clamp(3, 3, 5), 3, 'The same min and max is fine')
 })
 
 test('clamp -- Gives back NaN for NaN', () => {

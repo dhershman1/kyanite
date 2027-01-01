@@ -33,3 +33,7 @@ test('insert -- An index out of bounds adds to the end', () => {
   assert.deepEqual(insert(-4, 'b', ['a', 'c', 'd']), ['a', 'c', 'd', 'b'])
   assert.deepEqual(insert(-1, 'b', []), ['b'])
 })
+
+test('insert -- Inserts at the start', () => {
+  assert.deepEqual(insert(0, 'x', [1, 2]), ['x', 1, 2])
+})

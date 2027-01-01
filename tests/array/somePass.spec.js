@@ -33,3 +33,10 @@ test('somePass -- Is curried', () => {
   assert.deepEqual(complex({ rank: 'Q', suit: '♠' }), true)
   assert.deepEqual(complex({ rank: 'Q', suit: '♦' }), false)
 })
+
+test('somePass -- Fails without functions, and stops at the first pass', () => {
+  const fail = () => { throw new Error('ran') }
+
+  assert.equal(somePass([], 1), false)
+  assert.equal(somePass([() => true, fail], 1), true)
+})

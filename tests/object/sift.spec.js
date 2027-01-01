@@ -41,3 +41,8 @@ test('sift -- Is Curried', () => {
     thing: 'test'
   })
 })
+
+test('sift -- Handles empty and missing objects', () => {
+  assert.deepEqual(sift(x => x, {}), {})
+  assert.deepEqual(sift(x => x, null), {})
+})

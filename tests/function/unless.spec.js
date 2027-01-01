@@ -13,3 +13,8 @@ test('unless -- Is curried', () => {
   assert.deepEqual(un(5), 5)
   assert.deepEqual(un(1), 2)
 })
+
+test('unless -- Runs the function when the predicate fails, and hands back the value otherwise', () => {
+  assert.equal(unless(x => x > 1, x => x + 10, 1), 11)
+  assert.equal(unless(x => x > 1, x => x + 10, 2), 2)
+})

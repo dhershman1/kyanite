@@ -32,3 +32,8 @@ test('converge() -- Is curried', () => {
   assert.deepEqual(fn([1, 2, 3]), 2, 'Average of 2')
   assert.deepEqual(fn([90, 47, 20, 13, 12]), 36.4, 'Average of 36.4')
 })
+
+test('converge -- Passes the results along in order', () => {
+  assert.deepEqual(converge((...args) => args, [x => x + 1, x => x * 2, x => x], 3), [4, 6, 3])
+  assert.deepEqual(converge((...args) => args, [], 3), [])
+})

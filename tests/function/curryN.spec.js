@@ -22,3 +22,12 @@ test('curryN -- Curry throws out extra params', () => {
 
   assert.equal(add(1, 2, 3), 3)
 })
+
+test('curryN -- Can be split up in different ways and reused', () => {
+  const fn = curryN(3, (...args) => args)
+  const gn = fn(1)
+
+  assert.deepEqual(gn(2)(3), [1, 2, 3])
+  assert.deepEqual(gn(4, 5), [1, 4, 5])
+  assert.equal(curryN(0, () => 5), 5)
+})

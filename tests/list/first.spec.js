@@ -13,3 +13,8 @@ test('first -- test first() String functionality', () => {
 
   assert.equal(first(str), 'a')
 })
+
+test('first -- Gives back undefined for an empty list', () => {
+  assert.equal(first([]), undefined)
+  assert.equal(first(''), undefined)
+})

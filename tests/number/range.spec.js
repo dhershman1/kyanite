@@ -22,3 +22,12 @@ test('range -- Handles string types', () => {
   assert.deepEqual(range(1, '4'), [1, 2, 3])
   assert.deepEqual(range('1', '4'), [1, 2, 3])
 })
+
+test('range -- Gives back an empty list when there is nothing to count', () => {
+  assert.deepEqual(range(3, 3), [])
+  assert.deepEqual(range(5, 1), [])
+})
+
+test('range -- Handles negatives', () => {
+  assert.deepEqual(range(-2, 1), [-2, -1, 0])
+})

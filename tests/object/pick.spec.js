@@ -43,3 +43,7 @@ test('pick -- Keeps a __proto__ key as a normal key', () => {
   assert.equal(Object.getPrototypeOf(result), Object.prototype)
   assert.equal(result.x, undefined)
 })
+
+test('pick -- Gives back an empty object when there is no object', () => {
+  assert.deepEqual(pick(['a'], null), {})
+})

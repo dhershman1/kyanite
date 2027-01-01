@@ -39,3 +39,7 @@ test('multiples -- Gives back an empty list when counting up can never pass the 
   assert.deepEqual(multiples(Infinity, 2), [])
   assert.deepEqual(multiples(-4, 2), [])
 })
+
+test('multiples -- Stops at the last multiple under the limit', () => {
+  assert.deepEqual(multiples(10, 3), [0, 3, 6, 9])
+})

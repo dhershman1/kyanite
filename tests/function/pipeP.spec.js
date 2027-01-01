@@ -21,3 +21,16 @@ test('pipeP -- Is curried', async () => {
 
   assert.equal(await fn('100'), '100123555')
 })
+
+test('pipeP -- Hands back a promise of the value when there are no functions', async () => {
+  assert.equal(await pipeP([], 1), 1)
+})
+
+test('pipeP -- Rejects when a function fails, and skips the rest', async () => {
+  let calls = 0
+  const fail = () => { throw new Error('nope') }
+
+  await assert.rejects(pipeP([fail, () => { calls++ }], 1), /nope/)
+  await assert.rejects(pipeP([() => Promise.reject(new Error('later')), () => { calls++ }], 1), /later/)
+  assert.equal(calls, 0)
+})

@@ -16,3 +16,8 @@ test('complement -- Curried functionality', () => {
   assert.ok(!isNot([]))
   assert.ok(isNot(10))
 })
+
+test('complement -- Gives back a boolean for truthy and falsy results', () => {
+  assert.equal(complement(x => x, 'a'), false)
+  assert.equal(complement(x => x, ''), true)
+})

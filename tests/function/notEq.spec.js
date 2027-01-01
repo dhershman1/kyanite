@@ -16,3 +16,9 @@ test('notEq -- Is curried', () => {
   assert.deepEqual(fn(NaN), true)
   assert.deepEqual(fn('1'), false)
 })
+
+test('notEq -- Is always the opposite of eq', () => {
+  assert.equal(notEq(NaN, NaN), false)
+  assert.equal(notEq(0, -0), true)
+  assert.equal(notEq(null, undefined), true)
+})

@@ -32,3 +32,10 @@ test('everyPass -- Is curried', () => {
   assert.deepEqual(complex({ rank: 'Q', suit: '♠' }), false)
   assert.deepEqual(complex({ rank: 'Q', suit: '♦' }), false)
 })
+
+test('everyPass -- Passes without functions, and stops at the first failure', () => {
+  const fail = () => { throw new Error('ran') }
+
+  assert.equal(everyPass([], 1), true)
+  assert.equal(everyPass([() => false, fail], 1), false)
+})

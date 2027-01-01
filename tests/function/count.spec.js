@@ -37,3 +37,11 @@ test('count -- Throws on unsupported types', () => {
   assert.throws(() => count(new Date()), { name: 'TypeError', message: 'Unsupported type: Date' })
   assert.throws(() => count(/a/), { name: 'TypeError', message: 'Unsupported type: RegExp' })
 })
+
+test('count -- Gives back 0 for anything empty', () => {
+  assert.equal(count([]), 0)
+  assert.equal(count(''), 0)
+  assert.equal(count({}), 0)
+  assert.equal(count(new Map()), 0)
+  assert.equal(count(new Set()), 0)
+})

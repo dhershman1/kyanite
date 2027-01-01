@@ -16,3 +16,9 @@ test('partition -- Is curried', () => {
 
   assert.deepEqual(part(['foo', 'bar', 100]), [['foo', 'bar'], [100]])
 })
+
+test('partition -- Handles empty lists, and everything landing on one side', () => {
+  assert.deepEqual(partition(x => x, []), [[], []])
+  assert.deepEqual(partition(() => true, [1, 2]), [[1, 2], []])
+  assert.deepEqual(partition(() => false, [1, 2]), [[], [1, 2]])
+})

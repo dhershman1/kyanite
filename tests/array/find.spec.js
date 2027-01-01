@@ -68,3 +68,8 @@ test('find -- Works on Set data types', () => {
 
   assert.equal(find(runner, data), 200, 'return 200 back')
 })
+
+test('find -- Gives back falsy values it finds', () => {
+  assert.equal(find(x => x === 0, [1, 0]), 0)
+  assert.equal(find(() => true, []), undefined)
+})

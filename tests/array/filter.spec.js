@@ -29,3 +29,9 @@ test('filter -- Values it drops never reach the next step', () => {
   into([], [filter(n => n > 2), record], [1, 2, 3, 4])
   assert.deepEqual(seen, [3, 4])
 })
+
+test('filter -- Works with any iterable, and truthy results count as passing', () => {
+  assert.deepEqual(filter(x => x > 1, new Set([1, 2, 3])), [2, 3])
+  assert.deepEqual(filter(x => x, [0, 1, '', 'a', null]), [1, 'a'])
+  assert.deepEqual(filter(() => true, []), [])
+})

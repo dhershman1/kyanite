@@ -49,3 +49,8 @@ test('values -- Does not include the given objects prototype values', () => {
 
   assert.deepEqual(values(cobj), [100, 200])
 })
+
+test('values -- Handles empty objects and arrays', () => {
+  assert.deepEqual(values({}), [])
+  assert.deepEqual(values([1, 2]), [1, 2])
+})

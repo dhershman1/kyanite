@@ -20,3 +20,20 @@ test('addIndex -- Reduce 3 argument functionality', () => {
 
   assert.deepEqual(fn((val, acc, i) => acc.concat(val + i), [], data), ['f0', 'o1', 'o2', 'b3', 'a4', 'r5'])
 })
+
+test('addIndex -- Passes along the whole list after the index', () => {
+  const lists = []
+  const list = [1, 2]
+
+  addIndex(map)((x, i, l) => lists.push(l), list)
+  assert.equal(lists.length, 2)
+  assert.ok(lists.every(l => l === list))
+})
+
+test('addIndex -- Starts from 0 again on every call', () => {
+  const indexes = addIndex(map)
+
+  assert.deepEqual(indexes((_, i) => i, ['a', 'b']), [0, 1])
+  assert.deepEqual(indexes((_, i) => i, ['a', 'b']), [0, 1])
+  assert.deepEqual(indexes((_, i) => i, []), [])
+})

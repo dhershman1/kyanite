@@ -20,3 +20,18 @@ test('mod -- Is curried', () => {
   assert.deepEqual(Number.isNaN(fn(0)), true)
   assert.deepEqual(Number.isNaN(fn(5.3)), true)
 })
+
+test('mod -- Wraps negative numbers around', () => {
+  assert.equal(mod(-1, 5), 4)
+  assert.equal(mod(-5, 5), 0)
+  assert.equal(mod(0, 5), 0)
+  assert.equal(mod(7, 1), 0)
+})
+
+test('mod -- Gives back NaN for anything that is not a whole number with a positive modulus', () => {
+  assert.equal(mod(5, 0), NaN)
+  assert.equal(mod(5, -2), NaN)
+  assert.equal(mod(5.5, 2), NaN)
+  assert.equal(mod(5, 2.5), NaN)
+  assert.equal(mod(NaN, 2), NaN)
+})

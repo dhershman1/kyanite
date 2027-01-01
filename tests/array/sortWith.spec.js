@@ -25,3 +25,11 @@ test('sortWith -- Is also curried', () => {
 
   assert.deepEqual(results, [{ name: 'alice', age: 40 }, { name: 'clara', age: 40 }, { name: 'bob', age: 30 }])
 })
+
+test('sortWith -- Keeps the order of full ties, and leaves the original list alone', () => {
+  const list = [{ v: 1, id: 'a' }, { v: 0, id: 'b' }, { v: 1, id: 'c' }]
+
+  assert.deepEqual(sortWith([(a, b) => a.v - b.v], list).map(x => x.id), ['b', 'a', 'c'])
+  assert.deepEqual(sortWith([], list), list)
+  assert.equal(list[0].id, 'a')
+})

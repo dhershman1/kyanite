@@ -23,3 +23,8 @@ test('pluck -- Works as a transducer', () => {
   assert.deepEqual(into([], [pluck('age')], people), [19, 26])
   assert.deepEqual(into([], [pluck('age'), filter(age => age > 20)], people), [26])
 })
+
+test('pluck -- Gives back undefined for missing keys and missing objects', () => {
+  assert.deepEqual(pluck('a', [{ a: 1 }, {}, null]), [1, undefined, undefined])
+  assert.deepEqual(pluck('a', []), [])
+})

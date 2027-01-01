@@ -38,3 +38,9 @@ test('takeLast -- Is curried', () => {
   assert.deepEqual(ta([1, 2, 3, 4, 5]), [3, 4, 5], 'curried result returned [3, 4, 5]')
   assert.deepEqual(ta([]), [], 'curried result returned an empty array')
 })
+
+test('takeLast -- Taking 0, or exactly everything', () => {
+  assert.deepEqual(takeLast(0, [1, 2]), [])
+  assert.deepEqual(takeLast(2, [1, 2]), [1, 2])
+  assert.equal(takeLast(0, 'ab'), '')
+})

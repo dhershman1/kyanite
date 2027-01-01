@@ -24,3 +24,8 @@ test('countBy -- Keeps a __proto__ count as its own key', () => {
   assert.deepEqual(Object.keys(results), ['__proto__', 'a'])
   assert.equal(results.__proto__, 2) // eslint-disable-line no-proto
 })
+
+test('countBy -- Handles empty lists, and keys that exist on every object', () => {
+  assert.deepEqual(countBy(x => x, []), {})
+  assert.deepEqual(countBy(x => x, ['toString', 'toString']), { toString: 2 })
+})
