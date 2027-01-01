@@ -1,10 +1,10 @@
 import _reduce from '../_internals/_reduce.js'
-import _appendǃ from '../_internals/_appendǃ.js'
+import _mutAppend from '../_internals/_mutAppend.js'
 import keys from './keys.js'
 
 /** @private @type {<T = any>(obj: { [key: string]: T }) => T[]} */
 const values = obj =>
-  _reduce((k, acc) => _appendǃ(acc, obj[k]), [], keys(obj))
+  _reduce((k, acc) => _mutAppend(acc, obj[k]), [], keys(obj))
 
 /**
  * @name values

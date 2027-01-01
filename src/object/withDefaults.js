@@ -1,5 +1,5 @@
 import _curry2 from '../_internals/_curry2.js'
-import _assocǃ from '../_internals/_assocǃ.js'
+import _mutAssoc from '../_internals/_mutAssoc.js'
 import _reduce from '../_internals/_reduce.js'
 import defaultTo from '../function/defaultTo.js'
 import keys from './keys.js'
@@ -7,7 +7,7 @@ import keys from './keys.js'
 /** @private @type {<V = any>(def: { [key: string]: V }, obj: any) => any} */
 const withDefaults = (def, obj) =>
   _reduce((k, acc) =>
-    _assocǃ(acc, k, defaultTo(def[k], obj[k])), {}, keys(def))
+    _mutAssoc(acc, k, defaultTo(def[k], obj[k])), {}, keys(def))
 
 /**
  * @name withDefaults

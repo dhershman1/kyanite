@@ -1,11 +1,11 @@
 import _curry2 from '../_internals/_curry2.js'
-import _assocǃ from '../_internals/_assocǃ.js'
+import _mutAssoc from '../_internals/_mutAssoc.js'
 import _reduce from '../_internals/_reduce.js'
 import keys from './keys.js'
 
 /** @private @type {<T = any>(fn: (a: T) => boolean, obj: { [key: string]: T }) => { [key: string]: T }} */
 const sift = (fn, obj) => _reduce((k, acc) =>
-  fn(obj[k]) ? _assocǃ(acc, k, obj[k]) : acc, {}, keys(obj))
+  fn(obj[k]) ? _mutAssoc(acc, k, obj[k]) : acc, {}, keys(obj))
 
 /**
  * @name sift

@@ -1,11 +1,11 @@
 import _curry2 from '../_internals/_curry2.js'
-import _appendǃ from '../_internals/_appendǃ.js'
+import _mutAppend from '../_internals/_mutAppend.js'
 import _reduce from '../_internals/_reduce.js'
 
 /** @private @type {<T = any>(fn: (a: T) => boolean, list: ReadonlyArray<T>) => [T[], T[]]} */
 const partition = (fn, list) =>
   _reduce((v, acc) => {
-    _appendǃ(acc[fn(v) ? 0 : 1], v)
+    _mutAppend(acc[fn(v) ? 0 : 1], v)
 
     return acc
   }, [[], []], list)

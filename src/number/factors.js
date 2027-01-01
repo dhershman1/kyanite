@@ -1,4 +1,4 @@
-import _appendǃ from '../_internals/_appendǃ.js'
+import _mutAppend from '../_internals/_mutAppend.js'
 
 /** @private @type {(n: number) => number[]} */
 const factors = (n = 0) => {
@@ -18,10 +18,10 @@ const factors = (n = 0) => {
   // Factors come in pairs (36 is 4 * 9), so we only need to look up to the square root to find them all
   for (let i = 1; i * i <= x; i++) {
     if (x % i === 0) {
-      _appendǃ(low, i)
+      _mutAppend(low, i)
 
       if (i * i !== x) {
-        _appendǃ(high, x / i)
+        _mutAppend(high, x / i)
       }
     }
   }

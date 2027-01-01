@@ -29,6 +29,7 @@
 ### Chore
 
 - Bump [pinet](https://github.com/dhershman1/pinet) to v2.2.1
+- Renamed the internal mutating helpers to `_mutAppend` and `_mutAssoc`, so they can be typed on a normal keyboard
 
 ## v4.1.0
 

@@ -1,5 +1,5 @@
 import _curry2 from '../_internals/_curry2.js'
-import _appendǃ from '../_internals/_appendǃ.js'
+import _mutAppend from '../_internals/_mutAppend.js'
 
 /** @private @type {<T = any>(size: number, data: ReadonlyArray<T>) => T[][]} */
 const chunk = (size, data) => {
@@ -12,7 +12,7 @@ const chunk = (size, data) => {
   const result = []
 
   for (let i = 0; i < data.length; i += size) {
-    _appendǃ(result, data.slice(i, i + size))
+    _mutAppend(result, data.slice(i, i + size))
   }
 
   return result

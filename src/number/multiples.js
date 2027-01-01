@@ -1,5 +1,5 @@
 import _curry2 from '../_internals/_curry2.js'
-import _appendǃ from '../_internals/_appendǃ.js'
+import _mutAppend from '../_internals/_mutAppend.js'
 
 /** @private @type {(limit: number, n: number) => number[]} */
 const multiples = (limit, n) => {
@@ -13,7 +13,7 @@ const multiples = (limit, n) => {
 
   // i * n instead of adding n each time, so decimals don't drift
   for (let i = 0; i * n <= limit; i++) {
-    _appendǃ(m, i * n)
+    _mutAppend(m, i * n)
   }
 
   return m

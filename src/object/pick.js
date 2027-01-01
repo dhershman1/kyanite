@@ -1,12 +1,12 @@
 import _curry2 from '../_internals/_curry2.js'
-import _assocǃ from '../_internals/_assocǃ.js'
+import _mutAssoc from '../_internals/_mutAssoc.js'
 import _reduce from '../_internals/_reduce.js'
 
 /** @private @type {(keys: ReadonlyArray<PropertyKey>, obj: any) => { [key: PropertyKey]: any }} */
 const pick = (keys, obj) =>
   // Only the object's own keys, so inherited ones like toString (or __proto__) aren't picked up
   _reduce((/** @type {PropertyKey} */ k, /** @type {any} */ acc) =>
-    Object.prototype.hasOwnProperty.call(obj, k) ? _assocǃ(acc, k, obj[k]) : acc, {}, keys)
+    Object.prototype.hasOwnProperty.call(obj, k) ? _mutAssoc(acc, k, obj[k]) : acc, {}, keys)
 
 /**
  * @name pick

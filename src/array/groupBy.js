@@ -1,6 +1,6 @@
 import _curry2 from '../_internals/_curry2.js'
-import _appendǃ from '../_internals/_appendǃ.js'
-import _assocǃ from '../_internals/_assocǃ.js'
+import _mutAppend from '../_internals/_mutAppend.js'
+import _mutAssoc from '../_internals/_mutAssoc.js'
 import _reduce from '../_internals/_reduce.js'
 
 /** @private @type {<T>(fn: (a: T) => string | number, list: ReadonlyArray<T>) => { [index: string]: T[] }} */
@@ -8,7 +8,7 @@ const groupBy = (fn, list) =>
   _reduce((v, acc) => {
     const k = fn(v)
 
-    return _assocǃ(acc, k, Object.prototype.hasOwnProperty.call(acc, k) ? _appendǃ(acc[k], v) : [v])
+    return _mutAssoc(acc, k, Object.prototype.hasOwnProperty.call(acc, k) ? _mutAppend(acc[k], v) : [v])
   }, {}, list)
 
 /**

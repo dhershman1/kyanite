@@ -1,5 +1,5 @@
 import _curry2 from '../_internals/_curry2.js'
-import _assocǃ from '../_internals/_assocǃ.js'
+import _mutAssoc from '../_internals/_mutAssoc.js'
 import _reduce from '../_internals/_reduce.js'
 import keys from './keys.js'
 /** @import { Schema } from '../_internals/_types.js' */
@@ -7,7 +7,7 @@ import keys from './keys.js'
 /** @private @type {(schema: Schema, obj: { [key: string]: any }) => { [key: string]: any }} */
 const plan = (schema, obj) =>
   Object.assign({}, obj, _reduce((k, acc) =>
-    !Object.prototype.hasOwnProperty.call(obj, k) ? acc : _assocǃ(acc, k, schema[k](obj[k])), {}, keys(schema)))
+    !Object.prototype.hasOwnProperty.call(obj, k) ? acc : _mutAssoc(acc, k, schema[k](obj[k])), {}, keys(schema)))
 
 /**
  * @name plan
