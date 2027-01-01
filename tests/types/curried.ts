@@ -4,7 +4,7 @@ import {
   add, adjust, ap, ascend, ascendBy, sortWith, between, both, branch, clamp, compose, composeP, converge, descendBy,
   either, eqBy, flip, inc, insert, length, on, over, pathOr, pathSatisfies, propEq, propOr,
   propSatisfies, reduce, reduceRight, reduced, replace, slice, sum, toUpper, unless, update,
-  when, within, divide, transduce, into, map, filter, take,
+  when, within, divide, transduce, into, through, map, filter, take,
   reject, takeWhile, drop, dropWhile, uniq, uniqBy, concatMap, pluck
 } from '../../src/index.js'
 import type { Transformer, Transducer } from '../../src/index.js'
@@ -295,6 +295,15 @@ expectType<{ [key: string]: string }>()(into<string>({}, [map((n: number) => [n,
 expectType<{ [key: string]: any }>()(into({}, [map((n: number) => [n, n])])([1, 2]))
 // @ts-expect-error into only collects into arrays, strings, and objects
 into(5, xfs, [1, 2, 3])
+
+// through
+declare const rows: AsyncIterable<number>
+expectType<AsyncGenerator<any, void, undefined>>()(through(xfs, rows))
+expectType<AsyncGenerator<number, void, undefined>>()(through<number>(xfs, rows))
+expectType<AsyncGenerator<number, void, undefined>>()(through(xfs)<number>(rows))
+expectType<AsyncGenerator<any, void, undefined>>()(through(take(2), [1, 2, 3]))
+// @ts-expect-error the source has to be something that can be read
+through(xfs, 5)
 
 // map, filter, and take still work on lists the same way
 expectType<number[]>()(map((n: number) => n + 1)([1, 2]))
