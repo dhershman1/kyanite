@@ -1,5 +1,3 @@
-import _curry3 from './_curry3.js'
-
 /**
  * A contained dangerous setter direct mutation
  * @private
@@ -19,4 +17,4 @@ const _assocǃ = (acc, key, val) => {
   return acc
 }
 
-export default _curry3(_assocǃ)
+export default _assocǃ
