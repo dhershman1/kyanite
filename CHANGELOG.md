@@ -17,6 +17,10 @@
 - `prop` only gives back `undefined` for a `null` or `undefined` object, other falsy values are looked through like `path` does. `prop('length', '')` is now `0`
   - `propOr`, `propEq`, and `pluck` are built on it so they do the same
 - `props` and `propSatisfies` treat a `null` or `undefined` object like `prop` does, instead of throwing
+- `pick`, `plan`, `over`, `any`, `whole`, and `withDefaults` treat a `null` or `undefined` object as an empty one and return it instead of throwing
+  - `pick` and `plan` give back `{}`, `withDefaults` gives back the defaults, and the others hand your functions `undefined`
+- `max` and `min` keep the first value on a tie like `maxBy` and `minBy` do instead of keeping the last like they did
+  - You'll only notice this with objects, like two dates for the same time
 - `composeP` works with functions that aren't async, like `pipeP`
   - If the first function throws you get a rejected promise now, instead of an error right away
   - If the data is a promise it's waited for first, so your function is given its value instead of the promise
@@ -69,6 +73,8 @@ Measured on Node 24, your numbers will depend on your machine and data. Really s
 - `round` works with really small and really large numbers like `1e-7` and `1e21`, and with a negative precision like `round(-2, 1234)`
   - They all came back with `NaN` before
 - `lcm(0, 0)` gives back `0` instead of `NaN`
+- `isEven` gives back `true` for negative even numbers like `-2`, and for `-0`
+- `isZero(-0)` gives back `true`
 
 ### Chore
 
