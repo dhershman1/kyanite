@@ -1,8 +1,8 @@
 import compose from '../function/compose.js'
 import length from '../list/length.js'
-import values from './values.js'
+import keys from './keys.js'
 
-const height = compose(length, values)
+const height = compose(length, keys)
 
 /**
  * @name height
