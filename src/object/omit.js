@@ -1,14 +1,16 @@
 import _assocǃ from '../_internals/_assocǃ.js'
 import _curry2 from '../_internals/_curry2.js'
-import includes from '../list/includes.js'
 import not from '../function/not.js'
 import _reduce from '../_internals/_reduce.js'
 import keys from './keys.js'
 
 /** @private @type {<T, E extends string>(keys: ReadonlyArray<E>, obj: T) => Omit<T, E>} */
-const omit = (ks, obj) =>
-  _reduce((prop, acc) =>
-    not(includes(prop, ks)) ? _assocǃ(acc, prop, /** @type {any} */ (obj)[prop]) : acc, {}, keys(obj))
+const omit = (ks, obj) => {
+  const skip = new Set(ks)
+
+  return _reduce((prop, acc) =>
+    not(skip.has(prop)) ? _assocǃ(acc, prop, /** @type {any} */ (obj)[prop]) : acc, {}, keys(obj))
+}
 
 /**
  * @name omit
