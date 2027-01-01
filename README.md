@@ -112,6 +112,28 @@ transduce([filter(isEven), take(3)], (n, acc) => acc + n, 0, [1, 2, 3, 4, 5, 6, 
 
 They work with any iterable, even a generator that never ends, since `take` stops reading once it has enough.
 
+For data that arrives over time, like a file or a database query, use `through`. It takes the same steps, and gives back the results one by one instead of collecting them. It never holds the whole set in memory, so the data can be as large as you like (`uniq` and `uniqBy` are the exception, they remember what they've seen):
+
+```js
+import { createReadStream } from 'node:fs'
+import { createInterface } from 'node:readline'
+import { filter, take, through } from 'kyanite'
+
+const lines = createInterface({ input: createReadStream('server.log') })
+
+// Stops reading the file once it has found 10 errors
+for await (const line of through([filter(l => l.includes('ERROR')), take(10)], lines)) {
+  console.log(line)
+}
+```
+
+Waiting for each value takes more time than the steps do. If your source can hand over its data in groups, like 1,000 rows at a time, start with `concatMap` to open them up. The steps after it still get one value at a time:
+
+```js
+// findRows gives back arrays of rows
+through([concatMap(rows => rows), filter(isActive), take(10)], findRows())
+```
+
 These work as transducers: `map`, `filter`, `reject`, `take`, `takeWhile`, `drop`, `dropWhile`, `uniq`, `uniqBy`, `concatMap`, and `pluck`. You can stop early from your own reducer with `reduced`.
 
 Kyanite follows the [standard transducer protocol](https://github.com/cognitect-labs/transducers-js#transformer-protocol), so transducers and transformers from other libraries that follow it work with `transduce`, and Kyanite's work with theirs.

@@ -1,4 +1,5 @@
 import _curry4 from '../_internals/_curry4.js'
+import _chain from '../_internals/_chain.js'
 import _isTransformer from '../_internals/_isTransformer.js'
 import _reduce from '../_internals/_reduce.js'
 import _xwrap from '../_internals/_xwrap.js'
@@ -15,13 +16,8 @@ import _xwrap from '../_internals/_xwrap.js'
  */
 const transduce = (xf, fn, acc, list) => {
   const reducer = _isTransformer(fn) ? fn : _xwrap(/** @type {(value: any, acc: any) => any} */ (fn))
-  // Each transducer wraps the one after it, so building from the right leaves the first one on the
-  // outside, where it sees every value first. Data flows through the list from left to right
-  const xform = Array.isArray(xf)
-    ? xf.reduceRight((next, t) => t(next), reducer)
-    : /** @type {Transducer} */ (xf)(reducer)
 
-  return _reduce(xform, acc, list)
+  return _reduce(_chain(xf, reducer), acc, list)
 }
 
 /**

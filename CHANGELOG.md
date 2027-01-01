@@ -1,5 +1,14 @@
 # Changelog
 
+## v4.1.0
+
+### New
+
+- Added `through(xf, source)`, which runs async data like a stream or an async generator through the same transducers as `transduce` and `into`
+  - It gives back the results one by one instead of collecting them, so it can go through more data than fits in memory
+  - Once `take` has enough, or you stop reading, the source is closed
+  - Normal lists and other iterables work too
+
 ## v4.0.0
 
 ### Breaking Changes
