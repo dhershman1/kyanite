@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 112" width="372" height="112" role="img" aria-label="Kyanite">
+  <defs>
+    <g id="b">
+      <path d="M0-2.5l-9-9v-31L0-53.5z" fill="#f5ab35"/>
+      <path d="M0-2.5l9-9v-31L0-53.5z" fill="#d9691a"/>
+    </g>
+  </defs>
+  <!-- The K is one blade used four times, nothing else -->
+  <g transform="translate(26 56)">
+    <use href="#b"/>
+    <use href="#b" transform="rotate(180)"/>
+    <use href="#b" transform="translate(10.5) rotate(47)"/>
+    <use href="#b" transform="translate(10.5) rotate(133)"/>
+  </g>
+  <g transform="translate(102 2)" fill="none" stroke="#3f84bd" stroke-width="6.5" stroke-linejoin="miter">
+    <path transform="translate(0)" d="M0 22V78M25 42 1 62M10 55 27 78"/><path transform="translate(40)" d="M0 39.75 15 76.5M31 39.75 9.5 92"/><path transform="translate(81)" d="M34 39.75V78M34 60a17 17 0 1 0-34 0a17 17 0 1 0 34 0"/><path transform="translate(130)" d="M0 78V39.75M0 58.5A14.75 15.5 0 0 1 29.5 58.5V78"/><path transform="translate(174)" d="M0 39.75V78"/><path transform="translate(187)" d="M10 28V67Q10 76.5 19 76.5H23M0 44H22"/><path transform="translate(221)" d="M0 60H34A17 17 0 1 0 29.5 71.5"/>
+    <path d="M174 24l5.5 6.5-5.5 6.5-5.5-6.5z" fill="#f5ab35" stroke="none"/>
+  </g>
+</svg>

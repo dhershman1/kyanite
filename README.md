@@ -1,6 +1,6 @@
 <p align=center>
   <a href="https://kyanite.dusty.codes/" title="Kyanite Documentation">
-    <img alt="Kyanite Logo" src="https://raw.githubusercontent.com/dhershman1/kyanite/main/assets/logo.png">
+    <img alt="Kyanite Logo" src="https://raw.githubusercontent.com/dhershman1/kyanite/main/assets/logo.svg">
   </a>
 </p>
 <br />

@@ -78,6 +78,7 @@ Measured on Node 24, your numbers will depend on your machine and data. Really s
 
 ### Chore
 
+- New logo! A K made out of four kyanite crystals, it makes a good favicon too!
 - Bump [pinet](https://github.com/dhershman1/pinet) to v2.2.1
 - Renamed the internal mutating helpers to `_mutAppend` and `_mutAssoc`, so they can be typed on a normal keyboard
 
