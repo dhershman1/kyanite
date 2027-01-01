@@ -1,8 +1,6 @@
-import and from '../function/and.js'
-import eq from '../function/eq.js'
-
 /** @private @type {(n: number) => boolean} */
-const isEven = n => and(!eq(n, NaN), eq(n % 2, 0))
+// Negative even numbers leave -0, which === treats the same as 0. NaN and decimals leave something else
+const isEven = n => n % 2 === 0
 
 /**
  * @name isEven
@@ -18,6 +16,7 @@ const isEven = n => and(!eq(n, NaN), eq(n % 2, 0))
  *
  * isEven(2) // => true
  * isEven(12) // => true
+ * isEven(-2) // => true
  * isEven('h') // => false
  * isEven(1) // => false
  * isEven(NaN) // => false

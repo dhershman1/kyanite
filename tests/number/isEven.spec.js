@@ -11,3 +11,12 @@ test('isEven -- Handles checking for even numbers', () => {
   assert.ok(!isEven(NaN))
   assert.ok(!isEven('h'))
 })
+
+test('isEven -- Handles negatives, zero, and decimals', () => {
+  assert.equal(isEven(-2), true)
+  assert.equal(isEven(-3), false)
+  assert.equal(isEven(0), true)
+  assert.equal(isEven(-0), true)
+  assert.equal(isEven(2.5), false)
+  assert.equal(isEven(Infinity), false)
+})
