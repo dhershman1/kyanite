@@ -39,3 +39,7 @@ test('path -- Returns falsy values', () => {
   assert.equal(path(['a', 'b'], { a: { b: 0 } }), 0)
   assert.equal(path(['a'], { a: false }), false)
 })
+
+test('path -- Returns undefined for an empty path', () => {
+  assert.equal(path([], { a: 1 }), undefined)
+})
