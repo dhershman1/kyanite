@@ -14,7 +14,7 @@ const startsWith = (a, list) => typeof list === 'string'
  * @sig
  * a -> List -> Boolean
  * String -> String -> Boolean
- * @description Checks to see if the provided value is at the beginning of a given list
+ * @description Checks to see if the provided value is at the beginning of a given list.
  * Strings are checked like `String.prototype.startsWith`, arrays have each item compared with SameValueZero (like `includes`), so objects only match if they're the same object
  * @param {String|Array} a The value to check for at the beginning of the list
  * @param {String|Array} list The list to check through

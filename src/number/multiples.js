@@ -25,7 +25,7 @@ const multiples = (limit, n) => {
  * @since v1.0.0
  * @category Number
  * @sig Number -> Number -> Array [Number]
- * @description Finds all of the multiples of a number, starting at 0, up to and including the limit provided
+ * @description Finds all of the multiples of a number, starting at 0, up to and including the limit provided.
  * A number that is 0 or less (or NaN), or a limit that isn't finite, gives back an empty array
  * @param {Number} limit The limit to stop at, multiples greater than this value are left out
  * @param {Number} n The number to find the multiples for, should be greater than 0

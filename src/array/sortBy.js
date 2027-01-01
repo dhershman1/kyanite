@@ -19,7 +19,7 @@ const sortBy = (fn, arr) => {
  * @since v0.2.1
  * @category Array
  * @sig Function -> Array -> Array
- * @description Sorts through an array of values using the provided function on each value
+ * @description Sorts through an array of values using the provided function on each value.
  * The function runs once per value, and any undefined values are put last without running it
  * @param {Function} fn The function to use on values within our array
  * @param {Array} list The array to run through

@@ -50,6 +50,7 @@
       }
     ],
     "changelog": "./CHANGELOG.md",
+    "favicon": "./assets/favicon.svg",
     "lang": "en",
     "customTags": [
       "category",

@@ -24,7 +24,7 @@ const chunk = (size, data) => {
  * @function
  * @category Array
  * @sig Number -> Array -> Array
- * @description Takes an array of data and chunks it into smaller arrays based on the size param passed in
+ * @description Takes an array of data and chunks it into smaller arrays based on the size param passed in.
  * The size has to be a positive whole number, anything else throws a RangeError
  * @param {Number} size The size the inner arrays should be, a positive whole number
  * @param {Array} data The array of data to chunk out
