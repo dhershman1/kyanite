@@ -127,6 +127,13 @@ for await (const line of through([filter(l => l.includes('ERROR')), take(10)], l
 }
 ```
 
+Waiting for each value takes more time than the steps do. If your source can hand over its data in groups, like 1,000 rows at a time, start with `concatMap` to open them up. The steps after it still get one value at a time:
+
+```js
+// findRows gives back arrays of rows
+through([concatMap(rows => rows), filter(isActive), take(10)], findRows())
+```
+
 These work as transducers: `map`, `filter`, `reject`, `take`, `takeWhile`, `drop`, `dropWhile`, `uniq`, `uniqBy`, `concatMap`, and `pluck`. You can stop early from your own reducer with `reduced`.
 
 Kyanite follows the [standard transducer protocol](https://github.com/cognitect-labs/transducers-js#transformer-protocol), so transducers and transformers from other libraries that follow it work with `transduce`, and Kyanite's work with theirs.

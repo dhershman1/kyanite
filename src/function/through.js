@@ -33,11 +33,14 @@ async function * run (xform, source) {
     const acc = xform['@@transducer/step'](held, value)
 
     // One value can give no results (filter), or many (concatMap)
-    for (const result of held) {
-      yield result
-    }
+    // Skipping the empty ones and using an index is noticeably faster over a lot of values
+    if (held.length) {
+      for (let i = 0; i < held.length; i++) {
+        yield held[i]
+      }
 
-    held.length = 0
+      held.length = 0
+    }
 
     if (acc && acc['@@transducer/reduced']) {
       break

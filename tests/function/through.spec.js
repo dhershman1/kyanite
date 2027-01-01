@@ -119,6 +119,17 @@ test('through -- Hands over values that a step held on to', async () => {
   assert.deepEqual(await collect(through([pairs], counter(5).source)), [[1, 2], [3, 4], [5]])
 })
 
+test('through -- Opens up groups, and stops in the middle of one', async () => {
+  async function * groups () {
+    yield [1, 2, 3]
+    yield []
+    yield [4, 5, 6]
+    throw new Error('Read too far')
+  }
+
+  assert.deepEqual(await collect(through([concatMap(g => g), filter(isEven), take(2)], groups())), [2, 4])
+})
+
 test('through -- Passes on errors after the results before them', async () => {
   const results = []
   const { seen, source } = counter()
