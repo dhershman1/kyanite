@@ -1,9 +1,9 @@
 import _curry2 from '../_internals/_curry2.js'
-import complement from './complement.js'
+import not from './not.js'
 import eq from './eq.js'
 
 /** @private @type {(a: any, b: any) => boolean} */
-const notEq = (a, b) => complement(eq(a), b)
+const notEq = (a, b) => not(eq(a, b))
 
 /**
  * @name notEq
