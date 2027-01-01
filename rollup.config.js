@@ -21,16 +21,55 @@ function filesize () {
   }
 }
 
+/**
+ * Marks the calls that create our functions, like `_curry2(...)`, as pure so bundlers can drop the ones nobody imports
+ *
+ * Only calls used as the value of a `const` or an `export default` are marked. A call standing on its own line is there
+ * for its side effect, so it's left alone and the tree shaking tests will point it out
+ * @returns {import('rollup').Plugin}
+ */
+function pureCalls () {
+  return {
+    name: 'pure-calls',
+    transform (code) {
+      const starts = new Set()
+
+      const findCalls = (node) => {
+        if (Array.isArray(node)) return node.forEach(findCalls)
+        // Calls inside of a function don't run when the module loads
+        if (!node || typeof node !== 'object' || /Function/.test(node.type)) return
+        if (node.type === 'CallExpression' || node.type === 'NewExpression') starts.add(node.start)
+
+        Object.values(node).forEach(findCalls)
+      }
+
+      for (const node of this.parse(code).body) {
+        const value = node.type.startsWith('Export') ? node.declaration : node
+
+        if (value?.type !== 'ExpressionStatement') findCalls(value)
+      }
+
+      // Go from the end to the start so the earlier positions stay correct
+      const marked = [...starts]
+        .sort((a, b) => b - a)
+        .reduce((acc, start) => `${acc.slice(0, start)}/*#__PURE__*/ ${acc.slice(start)}`, code)
+
+      return { code: marked, map: null }
+    }
+  }
+}
+
 // Also declares the global `kyanite` for the IIFE build loaded with a script tag
 const typesFooter = 'export as namespace kyanite'
 
 export default [{
   input: './src/index.js',
-  plugins: [terser(), filesize()],
+  plugins: [pureCalls(), filesize()],
   output: [
-    { file: 'dist/kyanite.min.js', format: 'es' },
-    { file: 'dist/kyanite.min.cjs', format: 'cjs' },
-    { file: 'dist/kyanite.iife.min.js', format: 'iife', name: 'kyanite' }
+    // Only the ES build can be tree shaken, so it's the only one that keeps the pure comments
+    { file: 'dist/kyanite.min.js', format: 'es', plugins: [terser({ format: { preserve_annotations: true } })] },
+    { file: 'dist/kyanite.min.cjs', format: 'cjs', plugins: [terser()] },
+    { file: 'dist/kyanite.iife.min.js', format: 'iife', name: 'kyanite', plugins: [terser()] }
   ]
 }, {
   // Bundles the declarations tsc generates from our JSDoc (see tsconfig.json) into one file per module format
