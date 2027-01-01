@@ -4,6 +4,8 @@
 
 ### New
 
+- Kyanites fully tree shakable now, in the sense of only bringing in map, doesn't bring in all of the package because everything support partial execution
+  - `import { add } from 'kyanite'` went from about 9.5 KB to 160 bytes minified with esbuild, and from 1.3 KB to 160 bytes with Rollup
 - Added a small script to serve up the docs site on `localhost`
 
 ### Chore
