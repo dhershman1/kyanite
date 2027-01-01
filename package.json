@@ -32,7 +32,7 @@
     "eslint": "10.15.0",
     "jsdoc": "4.0.5",
     "neostandard": "0.14.1",
-    "pinet": "2.0.0",
+    "pinet": "2.2.0",
     "rollup": "4.68.5",
     "rollup-plugin-dts": "^6.5.1",
     "typescript": "^7.0.2"
@@ -41,6 +41,7 @@
     "prepack": "npm run create && npm run lint && npm test && npm run test:types && npm run build",
     "create": "node scripts/create-export.js",
     "docs": "jsdoc -c jsdoc.json",
+    "docs:serve": "npm run docs && node scripts/serve-docs.js",
     "build": "npm run build:types && rollup -c",
     "lint": "eslint",
     "test": "node --test \"tests/**/*.spec.js\" tests/examples.js",
