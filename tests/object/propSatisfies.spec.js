@@ -17,3 +17,8 @@ test('propSatisfies -- Is curries', () => {
   assert.deepEqual(safetyProp({ x: 1, y: 4 }), true)
   assert.deepEqual(safetyProp({ a: 1, b: 2 }), false)
 })
+
+test('propSatisfies -- Gives the predicate undefined when there is no object', () => {
+  assert.equal(propSatisfies(x => x === undefined, 'x', null), true)
+  assert.equal(propSatisfies(x => x > 0, 'x', undefined), false)
+})
