@@ -18,7 +18,7 @@ const _reduce = (fn, acc, list) => {
     for (const entry of list) {
       acc = reducer(entry, acc)
 
-      if (acc && acc['@@transducer/reduced']) {
+      if (acc && typeof acc === 'object' && acc['@@transducer/reduced']) {
         return acc['@@transducer/value']
       }
     }
