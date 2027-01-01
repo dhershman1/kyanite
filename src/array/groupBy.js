@@ -7,9 +7,8 @@ import _reduce from '../_internals/_reduce.js'
 const groupBy = (fn, list) =>
   _reduce((v, acc) => {
     const k = fn(v)
-    const _an = _assocǃ(acc, k)
 
-    return Object.prototype.hasOwnProperty.call(acc, k) ? _an(_appendǃ(acc[k], v)) : _an([v])
+    return _assocǃ(acc, k, Object.prototype.hasOwnProperty.call(acc, k) ? _appendǃ(acc[k], v) : [v])
   }, {}, list)
 
 /**
