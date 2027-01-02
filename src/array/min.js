@@ -25,7 +25,7 @@ const min = list => {
  * @category Array
  * @sig [Number|String] -> Number|String
  * @description
- * Iterates through an array to find the min value, if the array has a `NaN` in it the result is `NaN`
+ * Iterates through an array to find the min value, if the array has a `NaN` in it the result is `NaN`.
  * On a tie the first value found is kept, like `minBy`
  * @param {Array|Iterable} list The Array (or any iterable) to iterate through
  * @return {Any} The found or "deemed" minimum value of the array, or undefined for an empty array

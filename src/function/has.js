@@ -29,7 +29,7 @@ const has = (key, data) => {
  * @category Function
  * @sig a -> Collection -> Boolean
  * @description
- * Checks if the provided key/value exists within the given data, the data should be a supported type
+ * Checks if the provided key/value exists within the given data, the data should be a supported type.
  * Supported types: Array, String, Object, Map, and Set
  * @param {Any} key The key or value to check for
  * @param {Array|String|Object|Map|Set} data The data to search through

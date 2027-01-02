@@ -35,7 +35,7 @@ const maxBy = (fn, list) => {
  * @category Array
  * @sig (a -> b) -> [a] -> a
  * @description
- * Finds the maximum value in an array by applying a provided function to the value first before comparing it, like `max` an empty array gives back undefined
+ * Finds the maximum value in an array by applying a provided function to the value first before comparing it, like `max` an empty array gives back undefined.
  * If the function gives back `NaN` for a value, the first value it does that for is the result
  * @param {Function} fn The function to apply to each value of the array
  * @param {Array|Iterable} list The Array (or any iterable) to iterate through
