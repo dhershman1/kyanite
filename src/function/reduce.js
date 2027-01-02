@@ -9,9 +9,9 @@ import _reduce from '../_internals/_reduce.js'
  * @category Function
  * @sig (a -> b -> b) -> b -> Array a -> b
  * @description
- * Accepts an array and runs a reduce based on the passed values
- * The reducer function accepts the params a bit differently than the vanilla counterpart
- * As the reducer should expect the value first, and the accumulator second
+ * Accepts an array and runs a reduce based on the passed values.
+ * The reducer function accepts the params a bit differently than the vanilla counterpart,
+ * as the reducer should expect the value first, and the accumulator second
  * @param {Function} fn The function to run with the reduce should expect the value first and the accumulator second: (a, acc) => {}
  * @param {Any} acc The empty initial state of the reduce accumulator
  * @param {Iterable} list The list to run our reduce against

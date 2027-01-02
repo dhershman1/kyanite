@@ -1,8 +1,8 @@
-<p align=center>
+<h1 align=center>
   <a href="https://kyanite.dusty.codes/" title="Kyanite Documentation">
-    <img alt="Kyanite Logo" src="https://raw.githubusercontent.com/dhershman1/kyanite/main/assets/logo.svg">
+    <img alt="Kyanite" src="https://raw.githubusercontent.com/dhershman1/kyanite/main/assets/logo.svg">
   </a>
-</p>
+</h1>
 <br />
 <p align=center>
   A light weight functional JavaScript library that only depends on itself.
@@ -15,7 +15,7 @@
     />
   </a>
   <a href="https://codecov.io/gh/dhershman1/kyanite" >
-    <img src="https://codecov.io/gh/dhershman1/kyanite/branch/main/graph/badge.svg?token=fF0sm70rWH"/>
+    <img alt="Code Coverage" src="https://codecov.io/gh/dhershman1/kyanite/branch/main/graph/badge.svg?token=fF0sm70rWH"/>
   </a>
   <a href="https://kyanite.dusty.codes/">
     <img alt="Netlify Status" src="https://api.netlify.com/api/v1/badges/fc0f65da-107d-43d4-9cb3-d74f46f2b472/deploy-status">

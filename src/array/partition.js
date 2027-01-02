@@ -17,7 +17,7 @@ const partition = (fn, list) =>
  * @category Array
  * @sig (a -> Boolean) -> [a] -> [[a], [a]]
  * @description
- * Takes a predicate function and an array of data and returns the pair
+ * Takes a predicate function and an array of data and returns the pair.
  * One contains the data which passes the predicate function, the other is the values that did not
  * @param {Function} fn The predicate function to check each of the values
  * @param {Array} list The array to partition out
